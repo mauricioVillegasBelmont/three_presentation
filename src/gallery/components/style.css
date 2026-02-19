@@ -1,0 +1,116 @@
+@import "tailwindcss";
+/* @plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/aspect-ratio"; */
+
+@layer components {
+	body {
+		@apply h-screen max-h-screen;
+	}
+}
+@layer components {
+	.wholepage {
+		@apply fixed block w-full h-full overflow-hidden inset-0;
+	}
+	.wholepage__wrapper {
+		@apply relative h-full w-full;
+	}
+	.wholepage__wrapper,
+	.section-row__wrapper {
+		@apply transform translate-x-0 translate-y-0 transition-transform duration-400 ease-out;
+	}
+
+	/*
+		--tw-translate-y: 100vh !important;
+		--tw-translate-x: 100vw !important;
+	*/
+
+	.section-row {
+		@apply h-screen relative flex flex-row w-dvw h-full overflow-hidden m-0 p-0;
+		.section-row__wrapper {
+			@apply flex flex-row;
+		}
+	}
+
+	.page {
+		@apply flex-1 shrink-0 basis-full flex flex-col h-full max-h-dvh overflow-hidden items-center;
+		--width-multiplier: attr(data-page-span number, 1);
+		width: calc(100dvw * var(--width-multiplier));
+		max-width: calc(100dvw * var(--width-multiplier));
+		flex-basis: calc(100dvw * var(--width-multiplier));
+		padding-top: var(--header-height);
+	}
+
+	.page-wrapper {
+		@apply relative w-full h-full;
+		max-height: calc(100% - var(--page-gutter) - var(--nav-dots) - 0.75rem);
+		padding-top: calc(var(--header-h) + 0.25rem);
+		max-width: calc(
+			(100dvw * var(--width-multiplier)) - calc(var(--page-gutter) * 4.25)
+		);
+	}
+
+	.page-wrapper--full {
+		@apply relative w-full h-full;
+		max-width: 100%;
+		max-height: 100%;
+	}
+
+	.page-wrapper.headerless {
+		@apply pt-0;
+	}
+
+	.page-wrapper--pagespan {
+		@apply relative w-full h-full flex gap-x-[calc(var(--page-gutter)*5)];
+		max-height: calc(100% - var(--page-gutter) - var(--nav-dots) - 0.75rem);
+		padding-top: calc(var(--header-h) + 0.25rem);
+		max-width: calc(
+			(100dvw * var(--width-multiplier)) - calc(var(--page-gutter) * 4.25)
+		);
+	}
+
+	.page-wrapper [class^="container"] {
+		@apply h-full overflow-auto;
+	}
+
+	.page-bg {
+		@apply top-0 left-0 w-full h-full;
+	}
+
+	.page-bg img,
+	.page-bg video,
+	.page-bg canvas {
+		@apply w-full h-full;
+	}
+
+	.page-bg img,
+	.page-bg video {
+		@apply object-cover object-center;
+	}
+}
+
+@layer components {
+	.nav__sections,
+	.nav__pages {
+		@apply flex gap-1 z-50 top-auto;
+		--button-size: 32px;
+	}
+
+	.nav__sections {
+		@apply fixed left-4 flex-col;
+		bottom: calc(calc(var(--spacing) * 6) + var(--button-size));
+		color: rgb(30, 30, 30);
+		-webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+	}
+
+	.nav__pages {
+		@apply absolute bottom-4;
+		left: calc(calc(var(--spacing) * 6) + var(--button-size));
+		color: rgb(30, 30, 30);
+		-webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+	}
+
+	[class^="masonry-"] > .masonry-item {
+		@apply mb-4;
+		break-inside: avoid-column;
+	}
+}

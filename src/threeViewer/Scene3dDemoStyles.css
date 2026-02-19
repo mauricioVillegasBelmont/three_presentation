@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+.object3d__canvas{
+  @apply absolute h-screen w-screen inset-0;
+}

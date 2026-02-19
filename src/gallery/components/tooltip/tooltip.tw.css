@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@layer components {
+
+  .tooltip-container {
+    --tooltipBackground: #fff;
+    --tooltipBorder: #c0c0c0;;
+    --tooltipColor: #000;
+    @apply max-w-[200%] bg-[var(--tooltipBackground)] border border-[var(--tooltipBorder)] drop-shadow-[0_2px_4px_rgba(0,0,0,0.18)] text-[var(--tooltipColor)] flex flex-col p-[0.4rem] transition-opacity duration-300 z-[9999] rounded-md;
+    &.dark{
+      --tooltipBackground: #1f2937;
+      --tooltipBorder: #c0c0c0;;
+      --tooltipColor: #ffffff;
+    }
+  }
+
+  .tooltip-container[data-popper-interactive='false'] {
+    @apply pointer-events-none;
+  }
+
+  /* Estilos base del arrow */
+  .tooltip-arrow {
+    @apply absolute w-4 h-4 pointer-events-none;
+  }
+
+  .tooltip-arrow::before {
+    @apply content-[''] block w-0 h-0 border-solid border-transparent m-auto;
+  }
+
+  .tooltip-arrow::after {
+    @apply content-[''] block w-0 h-0 border-solid border-transparent m-auto absolute;
+  }
+
+  /* Bottom placement */
+  .tooltip-container[data-popper-placement*='bottom'] .tooltip-arrow {
+    @apply left-0 top-0 mt-[-0.3rem];
+  }
+
+  .tooltip-container[data-popper-placement*='bottom'] .tooltip-arrow::before {
+    @apply border-transparent border-b-[var(--tooltipBorder)] border-[0_0.5rem_0.4rem_0.5rem] absolute -top-[1px];
+  }
+
+  .tooltip-container[data-popper-placement*='bottom'] .tooltip-arrow::after {
+    @apply border-transparent border-b-[var(--tooltipBackground)] border-[0_0.5rem_0.4rem_0.5rem];
+  }
+
+  /* Top placement */
+  .tooltip-container[data-popper-placement*='top'] .tooltip-arrow {
+    @apply bottom-0 left-0 mb-[-1rem];
+  }
+
+  .tooltip-container[data-popper-placement*='top'] .tooltip-arrow::before {
+    @apply border-t-[var(--tooltipBorder)] border-[0.4rem_0.5rem_0_0.5rem] absolute top-[1px];
+  }
+
+  .tooltip-container[data-popper-placement*='top'] .tooltip-arrow::after {
+    @apply border-t-[var(--tooltipBackground)] border-[0.4rem_0.5rem_0_0.5rem];
+  }
+
+  /* Right placement */
+  .tooltip-container[data-popper-placement*='right'] .tooltip-arrow {
+    @apply left-0 ml-[-0.7rem];
+  }
+
+  .tooltip-container[data-popper-placement*='right'] .tooltip-arrow::before {
+    @apply border-r-[var(--tooltipBorder)] border-[0.5rem_0.4rem_0.5rem_0];
+  }
+
+  .tooltip-container[data-popper-placement*='right'] .tooltip-arrow::after {
+    @apply border-r-[var(--tooltipBackground)] border-[0.5rem_0.4rem_0.5rem_0] left-[6px] top-0;
+  }
+
+  /* Left placement */
+  .tooltip-container[data-popper-placement*='left'] .tooltip-arrow {
+    @apply right-0 mr-[-0.7rem];
+  }
+
+  .tooltip-container[data-popper-placement*='left'] .tooltip-arrow::before {
+    @apply border-l-[var(--tooltipBorder)] border-[0.5rem_0_0.5rem_0.4rem];
+  }
+
+  .tooltip-container[data-popper-placement*='left'] .tooltip-arrow::after {
+    @apply border-l-[var(--tooltipBackground)] border-[0.5rem_0_0.5rem_0.4rem] left-[3px] top-0;
+  }
+}
