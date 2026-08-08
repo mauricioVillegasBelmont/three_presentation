@@ -1,0 +1,42 @@
+{
+	"scene1": {
+		"player1": {
+			"type": "character",
+			"timeStart": 0,
+			"actions": [
+				{
+					"duration": 2000, //ms
+					"animation": {
+						"transitionTo": ["idle", {}], // string | [string, Record<string, any>];
+					},
+					"motion": {
+						"position": {
+							"easing": "linear", // "linear | ease types | number[] (custom cubic bezier)
+							"moveTo": [0, 0, 0],
+						},
+						"rotation": {
+							"easing": "linear", // "linear | ease types | number[] (custom cubic bezier)
+							"rotateTo": [0, 0, 0], // value in deg
+						},
+					},
+				},
+			],
+			"on_complete": {},
+		},
+		"camera1": {
+			"type": "camera",
+			"timeStart": 0,
+			"actions": [
+				{
+					"duration": 2000, //ms
+					"setPosition": [0, 0, 0],
+					"setTarget": [0, 0, 0],
+				},
+			],
+			"on_complete": {},
+		},
+		"onComplete": {
+			"playScene": "scene1",
+		},
+	},
+}

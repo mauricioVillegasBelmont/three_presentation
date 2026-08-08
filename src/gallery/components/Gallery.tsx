@@ -3,8 +3,7 @@ import {
 	useGalleryNavigation,
 	useSwipe,
 } from "gallery/hooks/navigationHooks";
-import { GalleryProvider } from "gallery/context/provider";
-import { useGallery } from "gallery/context/context";
+import { useGalleryStore } from "gallery/context/store";
 import { NavButton } from "gallery/components/nav/navButton";
 import { Tooltip as GalleryTooltip } from "gallery/components/tooltip/tooltip";
 import "gallery/components/style.css";
@@ -17,12 +16,8 @@ interface GalleryComponentProps {
 const GalleryContent: React.FC<{ children: React.ReactNode }> = ({
 	children,
 }) => {
-	const {
-		state: {
-			currentSection,
-		},
-		goToSection,
-	} = useGallery();
+	const currentSection = useGalleryStore((state) => state.currentSection);
+	const goToSection = useGalleryStore((state) => state.goToSection);
 
 	useGalleryNavigation(); // Enable keyboard and wheel navigation
 	const { touchStart, touchEnd } = useSwipe(); // Enable touch/swipe navigation
@@ -118,9 +113,8 @@ export const Gallery: React.FC<GalleryComponentProps> = ({
 	children,
 	animationDuration = 500,
 }) => {
-	return (
-		<GalleryProvider animationDuration={animationDuration}>
-			<GalleryContent>{children}</GalleryContent>
-		</GalleryProvider>
-	);
+	// Note: animationDuration is available for future use if needed
+	// Currently the store uses a fixed 500ms in startAnimation
+	void animationDuration; // Mark as intentionally unused
+	return <GalleryContent>{children}</GalleryContent>;
 };

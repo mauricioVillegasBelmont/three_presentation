@@ -27,11 +27,12 @@
 		"paths": {
 			"src/*": ["./src/*"],
 			"assets/*": ["./src/assets/*"],
+			"config/*": ["./src/config/*"],
 			"gallery/*": ["./src/gallery/*"],
 			"components/*": ["./src/components/*"],
 			"threeViewer/*": ["./src/threeViewer/*"]
 		}
 	},
 	"include": ["src"],
-	"exclude": ["**/*.back.ts", "**/*.back.tsx"]
+	"exclude": ["**/*.back.*", "**/*.back.*"]
 }

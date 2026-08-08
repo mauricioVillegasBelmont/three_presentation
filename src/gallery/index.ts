@@ -1,14 +1,13 @@
-export { GalleryProvider } from "gallery/context/provider";
 export { Gallery } from "gallery/components/Gallery";
 export { Section } from "gallery/components/Section";
 export { Page } from "gallery/components/Page";
-export { useGallery, initGalleryState } from "gallery/context/context";
+export { useGalleryStore } from "gallery/context/store";
 export {
 	useSwipe,
 	useKeyboardNavigation,
 	useWheelNavigation,
 	useGalleryNavigation,
-} from "src/gallery/hooks/navigationHooks";
+} from "gallery/hooks/navigationHooks";
 export type {
 	GalleryState,
 	SectionProps,

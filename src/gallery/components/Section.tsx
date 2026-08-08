@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, Children, cloneElement } from "react";
 import type { ComponentType } from "react";
-import { useGallery } from "gallery/context/context";
+import { useGalleryStore } from "gallery/context/store";
 import type { SectionProps } from "gallery/types/types";
 import { NavButton } from "gallery/components/nav/navButton";
 import { Tooltip as GalleryTooltip} from "gallery/components/tooltip/tooltip";
@@ -11,7 +11,10 @@ const Section: React.FC<SectionProps> = ({
 	title = "",
 	...props
 }) => {
-	const { registerSection, state, goToPage } = useGallery();
+	const registerSection = useGalleryStore((state) => state.registerSection);
+	const currentSection = useGalleryStore((state) => state.currentSection);
+	const currentPage = useGalleryStore((state) => state.currentPage);
+	const goToPage = useGalleryStore((state) => state.goToPage);
 	const sectionRef = useRef<HTMLDivElement>(null);
 
 	// Count the number of Page components
@@ -30,9 +33,9 @@ const Section: React.FC<SectionProps> = ({
 	// Determine CSS classes based on current section
 	const getSectionClasses = () => {
 		let classes = "section-row ";
-		if (index < state.currentSection) {
+		if (index < currentSection) {
 			classes += "section-past ";
-		} else if (index > state.currentSection) {
+		} else if (index > currentSection) {
 			classes += "section-future ";
 		} else {
 			classes += "section-current ";
@@ -53,9 +56,9 @@ const Section: React.FC<SectionProps> = ({
 			if (isPage) {
 				// Determine page state classes
 				let pageClasses = "page ";
-				if (pageIndex < state.currentPage[index]) {
+				if (pageIndex < (currentPage[index] || 0)) {
 					pageClasses += "page-past ";
-				} else if (pageIndex > state.currentPage[index]) {
+				} else if (pageIndex > (currentPage[index] || 0)) {
 					pageClasses += "page-future ";
 				} else {
 					pageClasses += "page-current ";
@@ -89,7 +92,7 @@ const Section: React.FC<SectionProps> = ({
 				style={
 					{
 						["--tw-translate-x" as string]: `calc(-100vw * ${
-							state.currentPage[index] || 0
+							currentPage[index] || 0
 						} )`,
 					} as React.CSSProperties
 				}>
@@ -101,7 +104,7 @@ const Section: React.FC<SectionProps> = ({
 						<NavButton
 							key={i}
 							onClick={() => pageNavHandler(i)}
-							disabled={state.currentPage[index] === i}>
+							disabled={currentPage[index] === i}>
 							{i + 1}
 						</NavButton>
 					</GalleryTooltip>

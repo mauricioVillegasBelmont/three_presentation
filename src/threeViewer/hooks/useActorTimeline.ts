@@ -3,13 +3,13 @@ import { useEffect, useRef, useCallback, useState } from "react";
 import type { Group } from "three";
 import { useFrame } from "@react-three/fiber";
 import { Easing } from "threeViewer/utils/easing";
-import type { AnimationOrchestrator } from "threeViewer/types/animation.types";
+import type { AnimationOrchestrator } from "src/threeViewer/types/animation/animation.types.old";
 import type {
 	ActorTimeline,
 	ActorEvent,
 	ActorPropertyAnimation,
 } from "threeViewer/types/actor.types";
-import { useActorStore } from "threeViewer/store/actorStore";
+import { useActorStore } from "src/threeViewer/store/actor/actorStore";
 
 interface UseActorTimelineProps {
 	actorId: string;
@@ -30,7 +30,7 @@ interface UseActorTimelineReturn {
 }
 
 export const useActorTimeline = (
-	props: UseActorTimelineProps
+	props: UseActorTimelineProps,
 ): UseActorTimelineReturn => {
 	const {
 		actorId,
@@ -147,7 +147,7 @@ export const useActorTimeline = (
 				}
 			}
 		},
-		[animationOrchestrator, actorId, setControlMode]
+		[animationOrchestrator, actorId, setControlMode],
 	);
 
 	// Update property animations with interpolation
@@ -240,7 +240,7 @@ export const useActorTimeline = (
 				}
 			}
 		},
-		[groupRef, actorId, updatePropertyAnimation]
+		[groupRef, actorId, updatePropertyAnimation],
 	);
 
 	// Main frame loop for timeline processing

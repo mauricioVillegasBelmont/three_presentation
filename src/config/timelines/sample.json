@@ -1,0 +1,57 @@
+{
+	"scene1": {
+		"characters": {
+			"player_1": {
+				"type": "character",
+				"timeStart": 0,
+				"actions": [
+					{
+						"duration": 4000,
+						"animation": {
+							"transitionTo": ["idle", {}]
+						}
+					},
+					{
+						"duration": 4000,
+						"delay": 0,
+						"animation": {
+							"transitionTo": ["run", {}]
+						},
+						"motion": {
+							"setPosition": [[0, 0, 0], { "easing": "linear" }],
+							"setRotation": [[0, 0, 0], { "easing": "linear" }],
+							"setScale": [[1, 1, 1], { "easing": "linear" }]
+						}
+					}
+				],
+				"onComplete": {
+					"nextAction": "action2"
+				}
+			}
+		},
+		"cameras": {
+			"camera1": {
+				"type": "camera",
+				"default": true,
+				"timeStart": 0,
+				"actions": [
+					{
+						"duration": 2000,
+						"delay": 0,
+						"easing": "linear",
+						"motion": {
+							"setPosition": [0, 5, 8, true],
+							"setTarget": [0, 2.5, 0, true]
+						}
+					}
+				],
+				"onComplete": {
+					"nextCamera": "camera2"
+				}
+			}
+		},
+		"onComplete": {
+			"playScene": "scene2"
+		}
+	}
+}

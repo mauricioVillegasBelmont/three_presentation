@@ -1,4 +1,6 @@
 // Funciones de easing comunes
+export type EasingFunction = (t: number) => number;
+
 export const Easing = {
   linear: (t: number) => t,
   easeInOut: (t: number) => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2,

@@ -1,8 +1,8 @@
 // hooks/useActorExternalControl.ts
 import { useEffect, useCallback, useRef, useState } from "react";
 import type { Group } from "three";
-import type { AnimationOrchestrator } from "threeViewer/types/animation.types";
-import { useActorStore } from "threeViewer/store/actorStore";
+import type { AnimationOrchestrator } from "src/threeViewer/types/animation/animation.types.old";
+import { useActorStore } from "src/threeViewer/store/actor/actorStore";
 
 interface UseActorExternalControlProps {
 	actorId: string;
@@ -28,7 +28,7 @@ const DEFAULT_ROTATE_SPEED = 0.05;
 const TRANSITION_COOLDOWN = 300; // ms
 
 export const useActorExternalControl = (
-	props: UseActorExternalControlProps
+	props: UseActorExternalControlProps,
 ): UseActorExternalControlReturn => {
 	const { actorId, enabled, animationOrchestrator, groupRef } = props;
 
@@ -48,7 +48,9 @@ export const useActorExternalControl = (
 	// ✅ Track last transition time to prevent thrashing
 	const lastTransitionTimeRef = useRef(0);
 	// ✅ Track previous movement state for recovery after attacks
-	const previousMovementStateRef = useRef<"idle" | "walking" | "running">("idle");
+	const previousMovementStateRef = useRef<"idle" | "walking" | "running">(
+		"idle",
+	);
 
 	// Handle keyboard input
 	useEffect(() => {
@@ -149,7 +151,8 @@ export const useActorExternalControl = (
 			const isMovementActive = forward || backward;
 
 			// ✅ Check if we're in a transient state (attacking, dying)
-			const isTransientState = currentState === "attacking" || currentState === "dying";
+			const isTransientState =
+				currentState === "attacking" || currentState === "dying";
 
 			// ✅ If currently in a transient state, don't override with movement
 			// But track what the movement state should be for recovery
@@ -230,7 +233,7 @@ export const useActorExternalControl = (
 			group.position.x += Math.sin(rotation) * moveSpeed;
 			group.position.z -= Math.cos(rotation) * moveSpeed;
 		},
-		[groupRef]
+		[groupRef],
 	);
 
 	const moveBackward = useCallback(
@@ -243,7 +246,7 @@ export const useActorExternalControl = (
 			group.position.x -= Math.sin(rotation) * moveSpeed;
 			group.position.z += Math.cos(rotation) * moveSpeed;
 		},
-		[groupRef]
+		[groupRef],
 	);
 
 	const rotateLeft = useCallback(
@@ -254,7 +257,7 @@ export const useActorExternalControl = (
 			const rotateSpeed = speed || DEFAULT_ROTATE_SPEED;
 			group.rotation.y += rotateSpeed;
 		},
-		[groupRef]
+		[groupRef],
 	);
 
 	const rotateRight = useCallback(
@@ -265,7 +268,7 @@ export const useActorExternalControl = (
 			const rotateSpeed = speed || DEFAULT_ROTATE_SPEED;
 			group.rotation.y -= rotateSpeed;
 		},
-		[groupRef]
+		[groupRef],
 	);
 
 	const stopMovement = useCallback(() => {

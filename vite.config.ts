@@ -16,6 +16,7 @@ export default defineConfig({
 		alias: {
 			src: "/src",
 			assets: "/src/assets",
+			config: "/src/config",
 			gallery: "/src/gallery",
 			components: "/src/components",
 			threeViewer: "/src/threeViewer",

@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
-import { useGallery } from "gallery/context/context";
+import { useGalleryStore } from "gallery/context/store";
 import type { SwipeDirection } from "gallery/types/types";
 
 // Hook to handle touch and mouse events for swiping
 export const useSwipe = () => {
-	const { handleSwipe } = useGallery();
+	const handleSwipe = useGalleryStore((state) => state.handleSwipe);
 	const [touches, setTouches] = useState({
 		startX: null as number | null,
 		startY: null as number | null,
@@ -59,7 +59,7 @@ export const useSwipe = () => {
 
 // Hook to handle keyboard navigation
 export const useKeyboardNavigation = () => {
-	const { handleSwipe } = useGallery();
+	const handleSwipe = useGalleryStore((state) => state.handleSwipe);
 
 	useEffect(() => {
 		const handleKeyDown = (event: KeyboardEvent) => {
@@ -91,12 +91,13 @@ export const useKeyboardNavigation = () => {
 
 // Hook to handle wheel navigation
 export const useWheelNavigation = () => {
-	const { handleSwipe, state } = useGallery();
+	const handleSwipe = useGalleryStore((state) => state.handleSwipe);
+	const isAnimating = useGalleryStore((state) => state.isAnimating);
 
 	useEffect(() => {
 		const handleWheel = (event: WheelEvent) => {
 			// Prevent scrolling when animation is in progress
-			if (state.isAnimating) {
+			if (isAnimating) {
 				event.preventDefault();
 				return;
 			}
@@ -124,7 +125,7 @@ export const useWheelNavigation = () => {
 		return () => {
 			window.removeEventListener("wheel", handleWheel);
 		};
-	}, [handleSwipe, state.isAnimating]);
+	}, [handleSwipe, isAnimating]);
 };
 
 // Main hook to combine all navigation methods
