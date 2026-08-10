@@ -1,14 +1,13 @@
 import { useEffect } from "react";
-// import GalleryDemo from "./GalleryDemo";
-import { Scene3dDemo } from "threeViewer/Scene3dDemo";
+import { Scene3dDemo } from "src/Scene3dDemo";
 import "./App.css";
 
 import { useSceneStore, type Scene } from "threeViewer/store/scene/sceneStore";
-import { useModelStore } from "src/threeViewer/store/model/modelStore";
+import { useModelStore } from "threeViewer/store/model/modelStore";
 
 import xenomorphCharacter from "config/characters/xenomorph.json";
 
-import scenes from "config/timelines/sample.json";
+import scenes from "config/timelines/scenes.json";
 
 function App() {
 	const setModels = useModelStore((state) => state.setModels);
@@ -21,16 +20,11 @@ function App() {
 				addScene(sceneName, scene as Scene);
 			});
 		}
-		setCurrentScene("scene1");
+		setCurrentScene("scene_1_1");
 		setModels([xenomorphCharacter]);
-	}, []);
+	}, [addScene, setCurrentScene, setModels]);
 
-	return (
-		<>
-			<Scene3dDemo />
-			{/* <GalleryDemo /> */}
-		</>
-	);
+	return <Scene3dDemo />;
 }
 
 export default App;

@@ -6,13 +6,7 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 4000,
-						"animation": {
-							"transitionTo": ["idle", {}]
-						}
-					},
-					{
-						"duration": 4000,
+						"duration": 2000,
 						"delay": 0,
 						"animation": {
 							"transitionTo": ["run", {}]
@@ -21,6 +15,20 @@
 							"setPosition": [[0, 0, 0], { "easing": "linear" }],
 							"setRotation": [[0, 0, 0], { "easing": "linear" }],
 							"setScale": [[1, 1, 1], { "easing": "linear" }]
+						}
+					},
+					{
+						"duration": 1000,
+						"delay": 0,
+						"animation": {
+							"transitionTo": ["attack_1", {}]
+						}
+					},
+					{
+						"duration": 2000,
+						"delay": 500,
+						"animation": {
+							"transitionTo": ["idle", {}]
 						}
 					}
 				],
@@ -36,11 +44,20 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 2000,
+						"duration": 4000,
 						"delay": 0,
 						"easing": "linear",
 						"motion": {
-							"setPosition": [0, 5, 8, true],
+							"setPosition": [8, 5, 8, true],
+							"setTarget": [0, 2.5, 0, true]
+						}
+					},
+					{
+						"duration": 4000,
+						"delay": 0,
+						"easing": "linear",
+						"motion": {
+							"setPosition": [8, 25, 48, true],
 							"setTarget": [0, 2.5, 0, true]
 						}
 					}

@@ -1,16 +1,12 @@
 import { memo } from "react";
 import { Canvas } from "@react-three/fiber";
-// import { CanvasScene } from "threeViewer/components/scene/CanvasScene";
-// import { Director } from "threeViewer/components/director/director";
 import {
 	AccumulativeShadows,
 	Grid,
-	// OrbitControls,
-	// PerspectiveCamera,
 	RandomizedLight,
 	Environment,
 } from "@react-three/drei";
-// import { Color, MathUtils } from "three";
+import GalleryDemo from "./GalleryDemo";
 
 import { ModelInstance } from "threeViewer/components/modelInstance/ModelInstance";
 import { CameraInstance } from "threeViewer/components/cameras/CameraInstance";
@@ -19,12 +15,7 @@ import { useModelEngine } from "threeViewer/hooks/models/useModelEngine";
 
 import { LoadingScreen } from "threeViewer/components/loaders/LoadingScreen";
 
-import "./Scene3dDemoStyles.css";
-// import { KeyboardController } from "./components/contols/KeyboardController";
-
 export const Scene3dDemo: React.FC = () => {
-	// const progress = getLoadingProgress();
-
 	const { isReady, isLoading } = useModelEngine();
 
 	return (
@@ -49,7 +40,8 @@ export const Scene3dDemo: React.FC = () => {
 					</Canvas>
 				)}
 			</div>
-			{/* <KeyboardController actorId={"player_1"} /> */}
+
+			<GalleryDemo />
 		</>
 	);
 };
@@ -67,7 +59,7 @@ function Ground() {
 		followCamera: false,
 		infiniteGrid: true,
 	};
-	return <Grid position={[0, -0.01, 0]} args={[10.5, 10.5]} {...gridConfig} />;
+	return <Grid position={[0, 1, 0]} args={[10.5, 10.5]} {...gridConfig} />;
 }
 const Shadows = memo(() => (
 	<AccumulativeShadows
