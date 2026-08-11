@@ -1,4 +1,4 @@
 @import "tailwindcss";
 .object3d__canvas {
-	@apply absolute h-screen w-screen inset-0 bg-[#343a43];
+	@apply absolute h-screen w-screen inset-0 bg-[#343a43] -z-1;
 }

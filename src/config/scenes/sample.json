@@ -38,7 +38,7 @@
 			}
 		},
 		"cameras": {
-			"camera1": {
+			"main_camera": {
 				"type": "camera",
 				"default": true,
 				"timeStart": 0,

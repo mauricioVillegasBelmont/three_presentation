@@ -15,8 +15,9 @@ interface CharacterCommandsProps {
 
 export const CharacterCommands = (props: CharacterCommandsProps) => {
 	const { animationControls = {}, motionControls = {}, actorId } = props;
-	// const { transitionTo, play } = animationControls;
+
 	const getCurrentScene = useSceneStore((state) => state.getCurrentScene);
+	const currentSceneName = useSceneStore((state) => state.currentScene);
 
 	const { characterQueue } = useActionResolver({
 		animationControls,
@@ -24,21 +25,26 @@ export const CharacterCommands = (props: CharacterCommandsProps) => {
 	});
 
 	const { clock } = useThree();
-	const [cancel, setCancel] = useState(false);
-	const { executeQueue, isRunning, count } = useQueue(clock, cancel);
-	const scene = getCurrentScene();
+	const [cancel] = useState(false);
+	const { executeQueue, isRunning, stop } = useQueue(clock, cancel);
 
 	const startAnimation = useCallback(() => {
-		if (!scene) return;
-		const queue = characterQueue(actorId, scene);
+		const currentScene = getCurrentScene();
+		if (!currentScene) return;
+		const queue = characterQueue(actorId, currentScene);
 		if (!queue) return;
 		executeQueue(queue);
-	}, [scene, characterQueue, actorId, executeQueue]);
+	}, [actorId, characterQueue, executeQueue, getCurrentScene]);
 
 	useEffect(() => {
 		if (isRunning) return;
 		startAnimation();
-	}, [count, isRunning, startAnimation]);
+	}, [isRunning, startAnimation]);
+
+	useEffect(() => {
+		if (!currentSceneName) return;
+		stop();
+	}, [currentSceneName, stop]);
 
 	return null;
 };

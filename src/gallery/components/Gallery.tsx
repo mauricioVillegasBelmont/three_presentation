@@ -1,9 +1,6 @@
 import React, { useEffect, Children } from "react";
-import {
-	useGalleryNavigation,
-	useSwipe,
-} from "gallery/hooks/navigationHooks";
-import { useGalleryStore } from "gallery/context/store";
+import { useGalleryNavigation, useSwipe } from "gallery/hooks/navigationHooks";
+import { useGalleryStore } from "src/gallery/store/store";
 import { NavButton } from "gallery/components/nav/navButton";
 import { Tooltip as GalleryTooltip } from "gallery/components/tooltip/tooltip";
 import "gallery/components/style.css";
@@ -75,7 +72,8 @@ const GalleryContent: React.FC<{ children: React.ReactNode }> = ({
 							currentSection || 0
 						} )`,
 					} as React.CSSProperties
-				}>
+				}
+			>
 				{children}
 			</div>
 			<div className="nav__sections">
@@ -91,19 +89,20 @@ const GalleryContent: React.FC<{ children: React.ReactNode }> = ({
 								style={{
 									width: "max-content",
 									maxWidth: "50vw",
-								}}>
+								}}
+							>
 								<NavButton
 									key={i}
 									onClick={() => sectionNavHandler(i)}
-									disabled={(currentSection || 0) === i}>
+									disabled={(currentSection || 0) === i}
+								>
 									{i + 1}
 								</NavButton>
 							</GalleryTooltip>
 						);
 					}
 					return null;
-				}
-				)}
+				})}
 			</div>
 		</div>
 	);

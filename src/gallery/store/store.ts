@@ -5,6 +5,7 @@ interface GalleryStore extends GalleryState {
 	// Actions
 	goToSection: (index: number) => void;
 	goToPage: (sectionIndex: number, pageIndex: number) => void;
+	currentPageIndex: () => number;
 	handleSwipe: (direction: SwipeDirection) => void;
 	registerSection: (sectionIndex: number, pageCount: number) => void;
 	startAnimation: (animationDuration: number) => void;
@@ -60,6 +61,11 @@ export const useGalleryStore = create<GalleryStore>((set, get) => ({
 		get().startAnimation(500);
 	},
 
+	currentPageIndex: () => {
+		const { currentPage, currentSection } = get();
+		return currentPage[currentSection];
+	},
+
 	handleSwipe: (direction: SwipeDirection) => {
 		const {
 			isAnimating,
@@ -86,13 +92,19 @@ export const useGalleryStore = create<GalleryStore>((set, get) => ({
 			case "right": {
 				const maxPageIndex = (totalPagesPerSection[currentSection] || 1) - 1;
 				if ((currentPage[currentSection] || 0) < maxPageIndex) {
-					get().goToPage(currentSection, (currentPage[currentSection] || 0) + 1);
+					get().goToPage(
+						currentSection,
+						(currentPage[currentSection] || 0) + 1,
+					);
 				}
 				break;
 			}
 			case "left":
 				if ((currentPage[currentSection] || 0) > 0) {
-					get().goToPage(currentSection, (currentPage[currentSection] || 0) - 1);
+					get().goToPage(
+						currentSection,
+						(currentPage[currentSection] || 0) - 1,
+					);
 				}
 				break;
 		}

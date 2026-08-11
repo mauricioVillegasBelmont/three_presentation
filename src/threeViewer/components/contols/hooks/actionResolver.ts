@@ -26,49 +26,48 @@ export const useActionResolver = ({
 		motionControlsRef.current = motionControls;
 	}, [animationControls, motionControls]);
 
-	const characterQueue = useCallback(
-		(actorId: string, scene: Scene) => {
-			if (!scene) return null;
-			const character = scene.characters[actorId];
-			const queue: QueueItem[] = [[() => {}, character.timeStart || 0]];
-			character.actions.forEach((action: CharacterAction) => {
-				if (action.delay && action.delay > 0)
-					queue.push([() => {}, action.delay || 0]);
+	const characterQueue = useCallback((actorId: string, scene: Scene) => {
+		if (!scene) return null;
+		const character = scene.characters[actorId];
+		if (!character || !character.actions.length) return null;
 
-				const queueItem = [
-					(animationActons: AnimationActions, motionActions: MotionActions) => {
-						const currentAnimationControls = animationControlsRef.current;
-						const currentMotionControls = motionControlsRef.current;
+		const queue: QueueItem[] = [[() => {}, character.timeStart || 0]];
+		character.actions.forEach((action: CharacterAction) => {
+			if (action.delay && action.delay > 0)
+				queue.push([() => {}, action.delay || 0]);
 
-						if (animationActons) {
-							Object.entries(animationActons).forEach(([key, value]) => {
-								const fn = currentAnimationControls[key];
+			const queueItem = [
+				(animationActons: AnimationActions, motionActions: MotionActions) => {
+					const currentAnimationControls = animationControlsRef.current;
+					const currentMotionControls = motionControlsRef.current;
 
-								if (typeof fn === "function") {
-									fn(...(value as unknown[]));
-								}
-							});
-						}
-						if (motionActions) {
-							Object.entries(motionActions).forEach(([key, value]) => {
-								const fn = currentMotionControls[key];
+					if (animationActons) {
+						Object.entries(animationActons).forEach(([key, value]) => {
+							const fn = currentAnimationControls[key];
 
-								if (typeof fn === "function") {
-									fn(...(value as unknown[]));
-								}
-							});
-						}
-					},
-					action.duration || 0,
-					[action.animation, action.motion],
-				];
-				queue.push(queueItem);
-			});
+							if (typeof fn === "function") {
+								fn(...(value as unknown[]));
+							}
+						});
+					}
+					if (motionActions) {
+						Object.entries(motionActions).forEach(([key, value]) => {
+							const fn = currentMotionControls[key];
 
-			return queue;
-		},
-		[animationControls, motionControls],
-	);
+							if (typeof fn === "function") {
+								fn(...(value as unknown[]));
+							}
+						});
+					}
+				},
+				action.duration || 0,
+				[action.animation, action.motion],
+			];
+			queue.push(queueItem);
+		});
+
+		return queue;
+	}, []);
 	return {
 		characterQueue,
 	};

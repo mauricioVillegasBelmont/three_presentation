@@ -18,6 +18,8 @@ export const useActionResolver = ({ cameraRef }: useActionResolverProps) => {
 	const cameraQueue = useCallback(
 		(cameraId: string, scene: Scene) => {
 			const camera = scene.cameras[cameraId];
+			if (!camera || !camera.actions.length) return null;
+
 			const queue: QueueItem[] = [[() => {}, camera.timeStart || 0]];
 			const validKeys = [
 				"setPosition",

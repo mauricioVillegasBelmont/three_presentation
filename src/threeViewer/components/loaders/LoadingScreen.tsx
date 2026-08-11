@@ -6,7 +6,7 @@ export const LoadingScreen = () => {
 	if (errors.length) {
 		return (
 			<>
-				<div className="w-screen h-screen flex justify-center items-center text-white">
+				<div className="w-screen h-screen flex justify-center items-center text-white z-1000">
 					<p>Something went wrong...</p>
 					<ol className="decimal">
 						{errors.map((error: string, index: number) => (

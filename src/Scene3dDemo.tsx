@@ -20,28 +20,29 @@ export const Scene3dDemo: React.FC = () => {
 
 	return (
 		<>
-			<div className="object3d__canvas">
-				{isLoading && !isReady ? (
-					<LoadingScreen />
-				) : (
-					<Canvas
-						shadows
-						camera={{
-							position: [0, 8, 8],
-							fov: 60,
-							far: 2000,
-							near: 0.1,
-						}}
-					>
-						<Environment preset="city" />
-						<Ground />
-						<ModelInstance actorId={"player_1"} modelId={"xenomorph-1"} />
-						<CameraInstance />
-					</Canvas>
-				)}
-			</div>
-
-			<GalleryDemo />
+			{isLoading && !isReady ? (
+				<LoadingScreen />
+			) : (
+				<>
+					<div className="object3d__canvas">
+						<Canvas
+							shadows
+							camera={{
+								position: [0, 8, 8],
+								fov: 60,
+								far: 50,
+								near: 0.1,
+							}}
+						>
+							<Environment preset="city" />
+							<Ground />
+							<ModelInstance actorId={"player_1"} modelId={"xenomorph-1"} />
+							<CameraInstance cameraId={"main_camera"} />
+						</Canvas>
+					</div>
+					<GalleryDemo />
+				</>
+			)}
 		</>
 	);
 };

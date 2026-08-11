@@ -19,7 +19,7 @@
 			}
 		},
 		"cameras": {
-			"camera1": {
+			"main_camera": {
 				"type": "camera",
 				"default": true,
 				"timeStart": 0,
@@ -43,6 +43,7 @@
 			"playScene": "scene2"
 		}
 	},
+
 	"scene_1_2": {
 		"characters": {
 			"player_1": {
@@ -63,7 +64,7 @@
 			}
 		},
 		"cameras": {
-			"camera1": {
+			"main_camera": {
 				"type": "camera",
 				"default": true,
 				"timeStart": 0,
@@ -122,7 +123,7 @@
 			}
 		},
 		"cameras": {
-			"camera1": {
+			"main_camera": {
 				"type": "camera",
 				"default": true,
 				"timeStart": 0,
@@ -181,7 +182,7 @@
 			}
 		},
 		"cameras": {
-			"camera1": {
+			"main_camera": {
 				"type": "camera",
 				"default": true,
 				"timeStart": 0,
@@ -233,7 +234,7 @@
 			}
 		},
 		"cameras": {
-			"camera1": {
+			"main_camera": {
 				"type": "camera",
 				"default": true,
 				"timeStart": 0,
@@ -295,7 +296,7 @@
 			}
 		},
 		"cameras": {
-			"camera1": {
+			"main_camera": {
 				"type": "camera",
 				"default": true,
 				"timeStart": 0,
@@ -357,7 +358,7 @@
 			}
 		},
 		"cameras": {
-			"camera1": {
+			"main_camera": {
 				"type": "camera",
 				"default": true,
 				"timeStart": 0,
@@ -426,7 +427,7 @@
 			}
 		},
 		"cameras": {
-			"camera1": {
+			"main_camera": {
 				"type": "camera",
 				"default": true,
 				"timeStart": 0,

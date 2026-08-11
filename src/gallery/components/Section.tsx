@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, Children, cloneElement } from "react";
 import type { ComponentType } from "react";
-import { useGalleryStore } from "gallery/context/store";
+import { useGalleryStore } from "src/gallery/store/store";
 import type { SectionProps } from "gallery/types/types";
 import { NavButton } from "gallery/components/nav/navButton";
-import { Tooltip as GalleryTooltip} from "gallery/components/tooltip/tooltip";
+import { Tooltip as GalleryTooltip } from "gallery/components/tooltip/tooltip";
 
 const Section: React.FC<SectionProps> = ({
 	index,
@@ -22,7 +22,7 @@ const Section: React.FC<SectionProps> = ({
 		(child) =>
 			React.isValidElement(child) &&
 			((child.type as ComponentType).displayName === "Page" ||
-				(child.props as { className?: string }).className?.includes("page"))
+				(child.props as { className?: string }).className?.includes("page")),
 	).length;
 
 	useEffect(() => {
@@ -77,7 +77,7 @@ const Section: React.FC<SectionProps> = ({
 		return child;
 	});
 
-	const pageNavHandler = (nav:number)=>{
+	const pageNavHandler = (nav: number) => {
 		goToPage(index, nav);
 	};
 
@@ -86,7 +86,8 @@ const Section: React.FC<SectionProps> = ({
 			ref={sectionRef}
 			className={getSectionClasses()}
 			data-title={title}
-			{...props}>
+			{...props}
+		>
 			<div
 				className="section-row__wrapper"
 				style={
@@ -95,16 +96,23 @@ const Section: React.FC<SectionProps> = ({
 							currentPage[index] || 0
 						} )`,
 					} as React.CSSProperties
-				}>
+				}
+			>
 				{processedChildren}
 			</div>
 			<div className="nav__pages">
 				{Array.from({ length: pageCount }).map((_, i) => (
-					<GalleryTooltip key={i} message={`Page ${i + 1}`} className="dark" placement="top">
+					<GalleryTooltip
+						key={i}
+						message={`Page ${i + 1}`}
+						className="dark"
+						placement="top"
+					>
 						<NavButton
 							key={i}
 							onClick={() => pageNavHandler(i)}
-							disabled={currentPage[index] === i}>
+							disabled={currentPage[index] === i}
+						>
 							{i + 1}
 						</NavButton>
 					</GalleryTooltip>

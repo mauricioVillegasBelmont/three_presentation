@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { useGalleryStore } from "gallery/context/store";
+import { useGalleryStore } from "src/gallery/store/store";
 import type { SwipeDirection } from "gallery/types/types";
 
 // Hook to handle touch and mouse events for swiping
@@ -51,7 +51,7 @@ export const useSwipe = () => {
 				handleSwipe(direction);
 			}
 		},
-		[touches, handleSwipe]
+		[touches, handleSwipe],
 	);
 
 	return { touchStart, touchEnd };
@@ -133,4 +133,3 @@ export const useGalleryNavigation = () => {
 	useKeyboardNavigation();
 	useWheelNavigation();
 };
-
