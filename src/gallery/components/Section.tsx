@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, Children, cloneElement } from "react";
 import type { ComponentType } from "react";
-import { useGalleryStore } from "src/gallery/store/store";
+import { useGalleryStore } from "gallery/store/store";
 import type { SectionProps } from "gallery/types/types";
 import { NavButton } from "gallery/components/nav/navButton";
 import { Tooltip as GalleryTooltip } from "gallery/components/tooltip/tooltip";

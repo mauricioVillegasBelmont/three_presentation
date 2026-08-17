@@ -6,7 +6,7 @@ import type {
 	LocomotionConfig,
 	ProceduralFaceMovementConfig,
 	RootMotionConfig,
-} from "src/threeViewer/types/locomotion/locomotion.types";
+} from "threeViewer/types";
 
 /**
  * Factory para crear behaviors de locomoción basado en la configuración del JSON

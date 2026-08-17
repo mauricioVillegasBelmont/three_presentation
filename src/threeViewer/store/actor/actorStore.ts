@@ -101,6 +101,7 @@ export const useActorStore = create<ActorStore>((set, get) => ({
 
 	unregisterActor: (actorId: string) => {
 		set((state) => {
+			// eslint-disable-next-line @typescript-eslint/no-unused-vars
 			const { [actorId]: _, ...rest } = state.actors;
 			return { actors: rest };
 		});
@@ -507,7 +508,7 @@ export const useActorStore = create<ActorStore>((set, get) => ({
 
 	// getRef: (actorId) => get().actors[actorId]?.groupRef,
 
-	getGraph: (actorId) => get().actors[actorId]?.config.graph,
+	getGraph: (actorId) => get().actors[actorId]?.config.graph || null,
 
 	getCapabilities: (actorId) => get().actors[actorId]?.config.capabilities,
 

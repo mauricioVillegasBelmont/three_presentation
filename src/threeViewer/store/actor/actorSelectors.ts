@@ -4,7 +4,7 @@ import type {
 	ActorState,
 	ActorCapabilities,
 } from "threeViewer/types/actor/actor.types";
-import type { AnimationGraphConfig } from "threeViewer/types";
+import type { AnimationGraph } from "threeViewer/types";
 import type { MovementIntent } from "threeViewer/types";
 
 // ═══════════════════════════════════════════════════════════════
@@ -24,8 +24,8 @@ export const selectConfig = (actorId: string) => (state: ActorStore) =>
 /** Graph de animaciones */
 export const selectGraph =
 	(actorId: string) =>
-	(state: ActorStore): AnimationGraphConfig | undefined =>
-		state.actors[actorId]?.config.graph;
+	(state: ActorStore): AnimationGraph | null =>
+		state.actors[actorId]?.config.graph || null;
 
 /** Capacidades */
 export const selectCapabilities =

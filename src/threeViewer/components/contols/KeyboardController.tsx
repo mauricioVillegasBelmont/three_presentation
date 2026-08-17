@@ -1,7 +1,7 @@
 // components/controls/KeyboardController.tsx
 import { useEffect } from "react";
-import * as THREE from "three";
-import { useActorStore } from "src/threeViewer/store/actor/actorStore";
+// import * as THREE from "three";
+import { useActorStore } from "threeViewer/store/actor/actorStore";
 
 export const KeyboardController = ({ actorId }: { actorId: string }) => {
 	const state = useActorStore((state) => state);
@@ -10,47 +10,47 @@ export const KeyboardController = ({ actorId }: { actorId: string }) => {
 		const handleKeyDown = (e: KeyboardEvent) => {
 			console.log(actorId, state.actors[actorId]);
 			if (e.key === "w" || e.key === "ArrowUp") {
-				setMovementIntent(actorId, {
-					direction: new THREE.Vector3(0, 0, -1),
-					speed: 1.0,
-					active: true,
-				});
-				transitionTo(actorId, "run");
+				// setMovementIntent(actorId, {
+				// 	direction: new THREE.Vector3(0, 0, -1),
+				// 	speed: 1.0,
+				// 	active: true,
+				// });
+				// transitionTo(actorId, "run");
 			} else if (e.key === "s" || e.key === "ArrowDown") {
-				setMovementIntent(actorId, {
-					direction: new THREE.Vector3(0, 0, 1),
-					speed: 1.0,
-					active: true,
-				});
-				transitionTo(actorId, "walk");
+				// setMovementIntent(actorId, {
+				// 	direction: new THREE.Vector3(0, 0, 1),
+				// 	speed: 1.0,
+				// 	active: true,
+				// });
+				// transitionTo(actorId, "walk");
 			} else if (e.key === "a" || e.key === "ArrowLeft") {
-				setMovementIntent(actorId, {
-					direction: new THREE.Vector3(-1, 0, 0),
-					speed: 1.0,
-					active: true,
-				});
-				transitionTo(actorId, "run");
+				// setMovementIntent(actorId, {
+				// 	direction: new THREE.Vector3(-1, 0, 0),
+				// 	speed: 1.0,
+				// 	active: true,
+				// });
+				// transitionTo(actorId, "run");
 			} else if (e.key === "d" || e.key === "ArrowRight") {
-				setMovementIntent(actorId, {
-					direction: new THREE.Vector3(1, 0, 0),
-					speed: 1.0,
-					active: true,
-				});
-				transitionTo(actorId, "run");
+				// setMovementIntent(actorId, {
+				// 	direction: new THREE.Vector3(1, 0, 0),
+				// 	speed: 1.0,
+				// 	active: true,
+				// });
+				// transitionTo(actorId, "run");
 			} else if (e.key === "1") {
-				setMovementIntent(actorId, {
-					direction: new THREE.Vector3(0, 0, 0),
-					speed: 1.0,
-					active: false,
-				});
-				transitionTo(actorId, "attack_1");
+				// setMovementIntent(actorId, {
+				// 	direction: new THREE.Vector3(0, 0, 0),
+				// 	speed: 1.0,
+				// 	active: false,
+				// });
+				// transitionTo(actorId, "attack_1");
 			} else if (e.key === "2") {
-				setMovementIntent(actorId, {
-					direction: new THREE.Vector3(0, 0, 0),
-					speed: 1.0,
-					active: false,
-				});
-				transitionTo(actorId, "attack_2");
+				// setMovementIntent(actorId, {
+				// 	direction: new THREE.Vector3(0, 0, 0),
+				// 	speed: 1.0,
+				// 	active: false,
+				// });
+				// transitionTo(actorId, "attack_2");
 			}
 		};
 
@@ -67,12 +67,12 @@ export const KeyboardController = ({ actorId }: { actorId: string }) => {
 					"ArrowRight",
 				].includes(e.key)
 			) {
-				setMovementIntent(actorId, {
-					direction: new THREE.Vector3(0, 0, 0),
-					speed: 0,
-					active: false,
-				});
-				transitionTo(actorId, "idle");
+				// setMovementIntent(actorId, {
+				// 	direction: new THREE.Vector3(0, 0, 0),
+				// 	speed: 0,
+				// 	active: false,
+				// });
+				// transitionTo(actorId, "idle");
 			}
 		};
 

@@ -1,0 +1,35 @@
+@reference "tailwindcss";
+@theme {
+	--animate-modalbox: modalbox 1s ease-in-out forwards;
+	@keyframes modalbox {
+		0% {
+			transform: translateY(-100%);
+			opacity: 0;
+		}
+		75% {
+			transform: translateY(-125%);
+		}
+		100% {
+			transform: translateY(0);
+			opacity: 1;
+		}
+	}
+}
+
+.modalBox__wrapper {
+	@apply absolute inset-0 z-50 flex items-center justify-center max-w-screen max-h-screen transition-all duration-200;
+}
+.modalBox__dialog {
+	@apply relative p-6 shadow-xl bg-white w-full mx-auto my-auto max-w-[calc(100vw-1rem)] max-h-[calc(100vh-1rem)] focus:outline-none transition-all duration-200;
+}
+.modalBox__dialog--close {
+	@apply p-1 rounded-full hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-400 cursor-pointer;
+}
+
+.modalBox__dialog[open] {
+	@apply animate-modalbox;
+}
+
+.modalBox__cta {
+	@apply inline-flex items-center justify-center;
+}

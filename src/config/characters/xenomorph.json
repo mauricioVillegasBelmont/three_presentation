@@ -1,163 +1,163 @@
 {
 	"version": "1.0",
 	"modelId": "xenomorph-1",
-	"file": "src/assets/models/xenomorph.glb",
-	"properties": {
-		"animationGraph": {
-			"initialAnimation": "idle",
-			"autoplay": true,
-			"aliases": {
-				"attack_1": "alien_xenos_drone_SK_Xenos_Drone_skeleton|attack1",
-				"attack_2": "alien_xenos_drone_SK_Xenos_Drone_skeleton|attack2",
-				"die": "alien_xenos_drone_SK_Xenos_Drone_skeleton|die",
-				"idle": "alien_xenos_drone_SK_Xenos_Drone_skeleton|idle",
-				"kill_1": "alien_xenos_drone_SK_Xenos_Drone_skeleton|kill1",
-				"kill_2": "alien_xenos_drone_SK_Xenos_Drone_skeleton|kill2",
-				"run": "alien_xenos_drone_SK_Xenos_Drone_skeleton|run1",
-				"walk": "alien_xenos_drone_SK_Xenos_Drone_skeleton|walk"
+	"file": "/models/xenomorph.glb",
+	"animationGraph": {
+		"initialAnimation": "idle",
+		"autoplay": true,
+		"aliases": {
+			"attack_1": "alien_xenos_drone_SK_Xenos_Drone_skeleton|attack1",
+			"attack_2": "alien_xenos_drone_SK_Xenos_Drone_skeleton|attack2",
+			"die": "alien_xenos_drone_SK_Xenos_Drone_skeleton|die",
+			"idle": "alien_xenos_drone_SK_Xenos_Drone_skeleton|idle",
+			"kill_1": "alien_xenos_drone_SK_Xenos_Drone_skeleton|kill1",
+			"kill_2": "alien_xenos_drone_SK_Xenos_Drone_skeleton|kill2",
+			"run": "alien_xenos_drone_SK_Xenos_Drone_skeleton|run1",
+			"walk": "alien_xenos_drone_SK_Xenos_Drone_skeleton|walk"
+		},
+		"animationsConfig": {
+			"idle": {
+				"state": "idle",
+				"loop": true
 			},
-			"animationsConfig": {
-				"idle": {
-					"state": "idle",
-					"loop": true
+			"run": {
+				"state": "moving",
+				"loop": true,
+				"allowRestart": false,
+				"movement": {
+					"speed": 6.0,
+					"animationTimeScale": 1.0
+				}
+			},
+			"walk": {
+				"state": "moving",
+				"loop": true,
+				"allowRestart": false,
+				"movement": {
+					"speed": 3.0,
+					"animationTimeScale": 1.0
+				}
+			},
+			"attack_1": {
+				"state": "attacking",
+				"loop": false,
+				"allowRestart": false,
+				"onComplete": {
+					"transitionTo": "idle"
+				}
+			},
+			"attack_2": {
+				"state": "attacking",
+				"loop": false,
+				"allowRestart": false,
+				"movementCompensation": {
+					"x": 0,
+					"y": 0,
+					"z": 1.5
 				},
-				"run": {
-					"state": "moving",
-					"loop": true,
-					"allowRestart": false,
-					"movement": {
-						"speed": 6.0,
-						"animationTimeScale": 1.0
-					}
-				},
-				"walk": {
-					"state": "moving",
-					"loop": true,
-					"allowRestart": false,
-					"movement": {
-						"speed": 3.0,
-						"animationTimeScale": 1.0
-					}
-				},
-				"attack_1": {
-					"state": "attacking",
-					"loop": false,
-					"allowRestart": false,
-					"onComplete": {
-						"transitionTo": "idle"
-					}
-				},
-				"attack_2": {
-					"state": "attacking",
-					"loop": false,
-					"allowRestart": false,
-					"movementCompensation": {
-						"x": 0,
-						"y": 0,
-						"z": 1.5
-					},
-					"onComplete": {
-						"transitionTo": "default"
-					}
-				},
-				"kill_1": {
-					"state": "killing",
-					"loop": false,
-					"onComplete": {
-						"transitionTo": "idle"
-					}
-				},
-				"kill_2": {
-					"state": "killing",
-					"loop": false,
-					"onComplete": {
-						"transitionTo": "idle"
-					}
-				},
+				"onComplete": {
+					"transitionTo": "default"
+				}
+			},
+			"kill_1": {
+				"state": "killing",
+				"loop": false,
+				"onComplete": {
+					"transitionTo": "idle"
+				}
+			},
+			"kill_2": {
+				"state": "killing",
+				"loop": false,
+				"onComplete": {
+					"transitionTo": "idle"
+				}
+			},
 
-				"die": {
-					"state": "dying",
-					"loop": false,
-					"onComplete": {
-						"triggerEvent": "onDeath"
-					}
+			"die": {
+				"state": "dying",
+				"loop": false,
+				"onComplete": {
+					"triggerEvent": "onDeath"
 				}
+			}
+		},
+		"states": {
+			"idle": {
+				"locomotion": {
+					"enabled": true
+				},
+				"transitions": {
+					"moving": { "duration": 0.2 },
+					"attacking": { "duration": 0.1, "easing": "easeIn" },
+					"killing": { "duration": 0.4, "easing": "easeIn" },
+					"dying": { "duration": 0.2, "easing": "easeOut" }
+				},
+				"allowsAnimationPersistence": true
 			},
-			"states": {
-				"idle": {
-					"locomotion": {
-						"enabled": true
-					},
-					"transitions": {
-						"moving": { "duration": 0.2 },
-						"attacking": { "duration": 0.1, "easing": "easeIn" },
-						"killing": { "duration": 0.4, "easing": "easeIn" },
-						"dying": { "duration": 0.2, "easing": "easeOut" }
-					},
-					"allowsAnimationPersistence": true
+			"moving": {
+				"locomotion": {
+					"enabled": true,
+					"behavior": "proceduralFaceMovement",
+					"config": {
+						"maxSpeed": 6.0,
+						"rotationSpeed": 2.0,
+						"acceleration": 2.5,
+						"deceleration": 3.0
+					}
 				},
-				"moving": {
-					"locomotion": {
-						"behavior": "proceduralFaceMovement",
-						"config": {
-							"maxSpeed": 6.0,
-							"rotationSpeed": 2.0,
-							"acceleration": 2.5,
-							"deceleration": 3.0
-						}
-					},
-					"transitions": {
-						"idle": { "duration": 0.3, "easing": "easeOut" },
-						"attacking": { "duration": 0.15, "easing": "easeIn" },
-						"killing": { "duration": 0.4, "easing": "easeIn" },
-						"dying": { "duration": 0.2, "easing": "easeOut" }
-					},
-					"allowsAnimationPersistence": true
+				"transitions": {
+					"idle": { "duration": 0.3, "easing": "easeOut" },
+					"attacking": { "duration": 0.15, "easing": "easeIn" },
+					"killing": { "duration": 0.4, "easing": "easeIn" },
+					"dying": { "duration": 0.2, "easing": "easeOut" }
 				},
-				"attacking": {
-					"locomotion": {
-						"behavior": "proceduralFaceMovement",
-						"config": {
-							"extractRotation": true,
-							"rotationSpeed": 10.0,
-							"compensation": { "x": 0, "y": 0, "z": 0 }
-						}
-					},
-					"transitions": {
-						"idle": { "duration": 0.2, "easing": "easeOut" },
-						"moving": { "duration": 0.15 },
-						"killing": { "duration": 0.4, "easing": "easeIn" },
-						"dying": { "duration": 0.2, "easing": "easeOut" }
-					},
-					"probability": {
-						"attack_1": 1,
-						"attack_2": 1
-					},
-					"allowsAnimationPersistence": false
+				"allowsAnimationPersistence": true
+			},
+			"attacking": {
+				"locomotion": {
+					"enabled": true,
+					"behavior": "proceduralFaceMovement",
+					"config": {
+						"extractRotation": true,
+						"rotationSpeed": 10.0,
+						"compensation": { "x": 0, "y": 0, "z": 0 }
+					}
 				},
-				"killing": {
-					"locomotion": {
-						"enabled": false
-					},
-					"transitions": {
-						"idle": { "duration": 0.2, "easing": "easeOut" },
-						"moving": { "duration": 0.2 },
-						"attacking": { "duration": 0.1, "easing": "easeIn" },
-						"dying": { "duration": 0.2, "easing": "easeOut" }
-					},
-					"probability": {
-						"kill_1": 7,
-						"kill_2": 3
-					},
-					"allowsAnimationPersistence": false
+				"transitions": {
+					"idle": { "duration": 0.2, "easing": "easeOut" },
+					"moving": { "duration": 0.15 },
+					"killing": { "duration": 0.4, "easing": "easeIn" },
+					"dying": { "duration": 0.2, "easing": "easeOut" }
 				},
-				"dying": {
-					"locomotion": {
-						"enabled": false
-					},
-					"transitions": {},
-					"allowsAnimationPersistence": false
-				}
+				"probability": {
+					"attack_1": 1,
+					"attack_2": 1
+				},
+				"allowsAnimationPersistence": false
+			},
+			"killing": {
+				"locomotion": {
+					"enabled": false
+				},
+				"transitions": {
+					"idle": { "duration": 0.2, "easing": "easeOut" },
+					"moving": { "duration": 0.2 },
+					"attacking": { "duration": 0.1, "easing": "easeIn" },
+					"dying": { "duration": 0.2, "easing": "easeOut" }
+				},
+				"probability": {
+					"kill_1": 7,
+					"kill_2": 3
+				},
+				"allowsAnimationPersistence": false
+			},
+			"dying": {
+				"locomotion": {
+					"enabled": false
+				},
+				"transitions": {},
+				"allowsAnimationPersistence": false
 			}
 		}
 	}

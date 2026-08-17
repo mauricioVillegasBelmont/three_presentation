@@ -3,7 +3,7 @@
 
 import { useCallback } from "react";
 import type { AnimationAction } from "three";
-import type { AnimationsConfig, StatesConfig } from "src/threeViewer/types";
+import type { AnimationsConfig, StatesObject } from "threeViewer/types";
 
 interface UseAnimationResolverReturn {
 	/** Resolve animation name using aliases and pattern matching */
@@ -30,7 +30,7 @@ interface UseAnimationResolverReturn {
 interface UseAnimationResolverParams {
 	animationAliases: Record<string, string>;
 	animationsConfig: AnimationsConfig | null;
-	statesConfig: StatesConfig | null;
+	states: StatesObject | null;
 	/** Three.js actions map from useAnimations */
 	actions: Record<string, AnimationAction | null>;
 	/** Animation clip names from useAnimations */
@@ -56,7 +56,7 @@ import type {
 export const useAnimationResolver = ({
 	animationAliases,
 	animationsConfig,
-	statesConfig,
+	states,
 	actions,
 	names,
 }: UseAnimationResolverParams): UseAnimationResolverReturn => {
@@ -104,9 +104,9 @@ export const useAnimationResolver = ({
 	const getAllStateAnimations = useCallback(
 		(stateName: string): string[] | null => {
 			if (
-				!statesConfig ||
-				typeof statesConfig !== "object" ||
-				!Object.keys(statesConfig).includes(stateName)
+				!states ||
+				typeof states !== "object" ||
+				!Object.keys(states).includes(stateName)
 			)
 				return null;
 			return Object.keys(animationsConfig as AnimationsConfig).filter(
@@ -114,7 +114,7 @@ export const useAnimationResolver = ({
 					(animationsConfig as AnimationsConfig)[key].state === stateName,
 			);
 		},
-		[animationsConfig, statesConfig],
+		[animationsConfig, states],
 	);
 
 	/**
@@ -149,7 +149,7 @@ export const useAnimationResolver = ({
 			stateName: string,
 			override: Partial<StateItemConfig> = {},
 		): Required<StateItemConfig> | null => {
-			if (!statesConfig || !statesConfig[stateName]) return null;
+			if (!states || !states[stateName]) return null;
 			const defaultState: Partial<StateItemConfig> = {
 				defaultAnimation: null,
 				probability: false,
@@ -158,11 +158,11 @@ export const useAnimationResolver = ({
 			};
 			return {
 				...defaultState,
-				...statesConfig[stateName],
+				...states[stateName],
 				...override,
 			} as Required<StateItemConfig>;
 		},
-		[statesConfig],
+		[states],
 	);
 
 	/**

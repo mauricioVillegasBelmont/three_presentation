@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { MutableRefObject } from "react";
 import { AnimationAction, LoopRepeat, LoopOnce } from "three";
+import type { EasingName } from "threeViewer/types/animation/index.ts";
 // hooks/animation/useAnimationTransition.ts
 // Hook for handling animation transitions and cross-fading
 
-import type { AnimationItem, StateItemConfig } from "src/threeViewer/types";
+import type { AnimationItem, StateItemConfig } from "threeViewer/types";
 import { Easing } from "threeViewer/utils/easing";
 
 interface UseAnimationTransitionParams {
@@ -34,8 +35,6 @@ interface UseAnimationTransitionReturn {
 	/** Check if currently transitioning */
 	isTransitioningRef: MutableRefObject<boolean>;
 }
-
-type EasingName = keyof typeof Easing;
 
 interface TransitionConfigInput {
 	duration?: number;

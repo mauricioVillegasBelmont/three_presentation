@@ -18,5 +18,5 @@ export type EasingName =
  */
 export interface AnimationTransition {
 	duration: number;
-	easing?: EasingName;
+	easing?: EasingName | string;
 }

@@ -1,0 +1,4 @@
+@reference "tailwindcss";
+@theme {
+	--font-smooch: "Smooch", sans-serif;
+}

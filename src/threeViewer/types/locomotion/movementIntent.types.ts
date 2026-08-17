@@ -1,6 +1,6 @@
 // types/locomotion/movementIntent.types.ts
 import * as THREE from "three";
-import type { AnimationGraphConfig } from "../animation";
+import type { AnimationGraph } from "../animation";
 
 /**
  * Intención de movimiento producida por un MovementSource
@@ -16,7 +16,10 @@ export interface MovementIntent {
  */
 export interface LocomotionConfig {
 	behavior: string; // Nombre del behavior a usar (ej: "proceduralFaceMovement")
-	config: Record<string, any>; // Configuración específica del behavior
+	config:
+		| ProceduralFaceMovementConfig
+		| RootMotionConfig
+		| Record<string, unknown>; // Configuración específica del behavior
 }
 
 /**
@@ -67,7 +70,7 @@ export interface BehaviorContext {
 	intent: MovementIntent;
 	animationManager: AnimationManagerAPI;
 	delta: number;
-	graph: AnimationGraphConfig;
+	graph: AnimationGraph;
 }
 
 /**
@@ -75,7 +78,7 @@ export interface BehaviorContext {
  */
 export interface StateItemConfigWithLocomotion {
 	locomotion?: LocomotionConfig;
-	transitions?: Record<string, any>;
+	transitions?: Record<string, number>;
 	probability?: Record<string, number>;
 	allowsPersistence?: boolean;
 }

@@ -11,7 +11,10 @@ import type { QueueItem } from "threeViewer/hooks/queueHook";
 
 export interface useActionResolverProps {
 	animationControls: Record<string, (...args: unknown[]) => unknown>;
-	motionControls: Record<string, (...args: unknown[]) => unknown>;
+	motionControls: Record<
+		string,
+		boolean | null | ((...args: unknown[]) => unknown)
+	>;
 }
 
 export const useActionResolver = ({
@@ -62,7 +65,7 @@ export const useActionResolver = ({
 				},
 				action.duration || 0,
 				[action.animation, action.motion],
-			];
+			] as QueueItem;
 			queue.push(queueItem);
 		});
 

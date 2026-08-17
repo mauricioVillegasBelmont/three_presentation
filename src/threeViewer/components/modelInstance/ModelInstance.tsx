@@ -1,14 +1,12 @@
 // components/modelInstance/ModelInstance.tsx
-import { useRef, useEffect, useId, useState } from "react";
-import { useGLTF } from "@react-three/drei";
+import { useRef, useId } from "react";
 import * as THREE from "three";
-import { useActorStore } from "threeViewer/store/actor/actorStore";
-import { Character } from "threeViewer/components/modelInstance/characters/Character";
-import type { ModelConfig, ModelData } from "threeViewer/types";
-import { useModelStore } from "src/threeViewer/store/model/modelStore";
-import { StaticElement } from "three/examples/jsm/transpiler/AST.js";
-// import { getModelData } from "src/threeViewer/hooks/models/useModelStore";
 
+import { Character } from "threeViewer/components/characters/Character";
+import { useModelStore } from "threeViewer/store/model/modelStore";
+
+import { useModelInstance } from "./hooks/useModelInstance";
+import type { AnimationGraph } from "threeViewer/types";
 interface ModelInstanceProps {
 	// config: ModelConfig;
 	modelId: string;
@@ -16,9 +14,6 @@ interface ModelInstanceProps {
 	position?: [number, number, number];
 	rotation?: [number, number, number];
 	scale?: [number, number, number];
-}
-interface ModelLoaderProps extends ModelInstanceProps {
-	file: string;
 }
 
 export const ModelInstance = (props: ModelInstanceProps) => {
@@ -28,40 +23,31 @@ export const ModelInstance = (props: ModelInstanceProps) => {
 	const finalActorId = actorId ? actorId : `${modelId}_${internalActorId}`;
 	const groupRef = useRef<THREE.Group>(null);
 
-	// ──── sotre hooks ──────────────
-	const getModelCapabilities = useModelStore(
-		(state) => state.getModelCapabilities,
+	const getModelAnimationGraph = useModelStore(
+		(state) => state.getModelAnimationGraph,
 	);
-	const getModelGLFTData = useModelStore((state) => state.getModelGLFTData);
+	const getModelfile = useModelStore((state) => state.getModelfile);
 
-	const getModelConfig = useModelStore((state) => state.getModelConfig);
+	const file = getModelfile(modelId) as string;
 
-	const { scene, animations } = getModelGLFTData(modelId);
+	const { scene, animations, getModelCapabilities } = useModelInstance(
+		modelId,
+		file,
+		false,
+	);
+
+	// ──── sotre hooks ──────────────
+
 	const {
 		hasAnimations,
 		hasLocomotion,
 		hasTimeline,
 		hasInteractions,
-		isStatic,
-	} = getModelCapabilities(modelId);
-
-	// const registerActor = useActorStore((s) => s.registerActor);
-
+		// isStatic,
+	} = getModelCapabilities();
 	if (hasAnimations && hasLocomotion) {
-		const config = getModelConfig(modelId);
-
-		// registerActor(finalActorId, groupRef, {
-		// 	modelId,
-		// 	type: "character",
-		// 	capabilities: {
-		// 		hasAnimations,
-		// 		hasLocomotion,
-		// 		hasTimeline,
-		// 		hasInteractions,
-		// 	},
-		// 	graph: config?.animationGraph,
-		// });
-
+		const animationGraph = getModelAnimationGraph(modelId);
+		const graph = animationGraph || ({} as AnimationGraph);
 		return (
 			<Character
 				actorId={finalActorId}
@@ -75,7 +61,7 @@ export const ModelInstance = (props: ModelInstanceProps) => {
 					hasTimeline,
 					hasInteractions,
 				}}
-				graph={config?.animationGraph}
+				graph={graph}
 				position={position}
 				rotation={rotation}
 				scale={scale}

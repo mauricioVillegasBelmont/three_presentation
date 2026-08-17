@@ -1,8 +1,5 @@
 // types/actor/actor.types.ts
-import type {
-	AnimationGraphConfig,
-	PersistentAnimationConfig,
-} from "../animation";
+import type { AnimationGraph, PersistentAnimationConfig } from "../animation";
 import type { RefObject } from "react";
 import * as THREE from "three";
 import type { MovementIntent } from "../locomotion";
@@ -49,7 +46,7 @@ export interface ActorConfig {
 	readonly modelId: string;
 	readonly type: ActorType;
 	readonly capabilities: Readonly<ActorCapabilities>;
-	readonly graph?: Readonly<AnimationGraphConfig>;
+	readonly graph?: Readonly<AnimationGraph> | null;
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -169,9 +166,10 @@ export interface ActorStoreActions {
 
 	// ─── SELECTORES ───
 	getActor: (actorId: string) => ActorState | undefined;
+	// getActorState: (actorId: string) => ActorState | undefined;
 	getAllActors: () => Record<string, ActorState>;
 	getConfig: (actorId: string) => ActorConfig | undefined;
-	getGraph: (actorId: string) => AnimationGraphConfig | undefined;
+	getGraph: (actorId: string) => Readonly<AnimationGraph> | null;
 	getCapabilities: (actorId: string) => ActorCapabilities | undefined;
 	getMovementIntent: (actorId: string) => MovementIntent | undefined;
 	getCurrentAnimation: (actorId: string) => string | null;

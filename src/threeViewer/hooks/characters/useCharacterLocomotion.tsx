@@ -3,8 +3,8 @@ import { useFrame } from "@react-three/fiber";
 import { useRef, useMemo, useEffect } from "react";
 import type { RefObject } from "react";
 import * as THREE from "three";
-import type { AnimationGraphConfig } from "threeViewer/types";
-import { BehaviorFactory } from "threeViewer/behaviors/BehaviorFactory";
+import type { AnimationGraph } from "threeViewer/types";
+// import { BehaviorFactory } from "threeViewer/behaviors/BehaviorFactory";
 import type { LocomotionBehavior } from "threeViewer/behaviors/LocomotionBehavior";
 import { useActorStore } from "threeViewer/store/actor/actorStore";
 import {
@@ -15,8 +15,8 @@ import {
 
 interface UseCharacterLocomotionProps {
 	actorId: string;
-	groupRef: RefObject<THREE.Group<THREE.Object3DEventMap> | null>;
-	graph: AnimationGraphConfig;
+	groupRef: RefObject<THREE.Group<THREE.Object3DEventMap>>;
+	graph: AnimationGraph;
 }
 
 /**
@@ -35,7 +35,7 @@ export const useCharacterLocomotion = ({
 	graph,
 }: UseCharacterLocomotionProps) => {
 	// ─── LECTURA DEL STORE ────────────────────────────────────
-	// const graph = useActorStore(selectGraph(actorId)) as AnimationGraphConfig;
+	// const graph = useActorStore(selectGraph(actorId)) as AnimationGraph;
 	const currentState = useActorStore(selectCurrentState(actorId));
 	const movementIntent = useActorStore(selectMovementIntent(actorId));
 	// ─── API PARA BEHAVIORS (vía dispatch) ────────────────────
@@ -58,11 +58,11 @@ export const useCharacterLocomotion = ({
 
 	// ─── BEHAVIOR MANAGEMENT ──────────────────────────────────
 	const behaviorRef = useRef<LocomotionBehavior | null>(null);
-	const factory = useMemo(() => new BehaviorFactory(), []);
+	// const factory = useMemo(() => new BehaviorFactory(), []);
 	const lastBehaviorNameRef = useRef<string | null>(null);
 
 	// ─── FRAME LOOP ───────────────────────────────────────────
-	useFrame((state, delta) => {
+	useFrame((_, delta) => {
 		if (!groupRef.current || !currentState || !graph) return;
 
 		const stateConfig = graph.states[currentState];
@@ -89,10 +89,10 @@ export const useCharacterLocomotion = ({
 				});
 			}
 
-			behaviorRef.current = factory.create(locomotionConfig);
+			// behaviorRef.current = factory.create(locomotionConfig);
 			lastBehaviorNameRef.current = locomotionConfig.behavior;
 
-			behaviorRef.current.onEnter?.({
+			behaviorRef.current?.onEnter?.({
 				groupRef,
 				intent: movementIntent || {
 					direction: new THREE.Vector3(0, 0, 0),
@@ -111,7 +111,7 @@ export const useCharacterLocomotion = ({
 			active: false,
 		};
 
-		behaviorRef.current.execute({
+		behaviorRef.current?.execute({
 			groupRef,
 			intent,
 			animationManager: animationManagerAPI,
@@ -119,7 +119,7 @@ export const useCharacterLocomotion = ({
 			graph,
 		});
 
-		behaviorRef.current.onUpdate?.({
+		behaviorRef.current?.onUpdate?.({
 			groupRef,
 			intent,
 			animationManager: animationManagerAPI,
@@ -132,6 +132,7 @@ export const useCharacterLocomotion = ({
 	useEffect(() => {
 		return () => {
 			if (behaviorRef.current) {
+				// eslint-disable-next-line react-hooks/exhaustive-deps
 				behaviorRef.current.onExit?.({
 					groupRef,
 					intent: movementIntent || {
@@ -141,7 +142,7 @@ export const useCharacterLocomotion = ({
 					},
 					animationManager: animationManagerAPI,
 					delta: 0,
-					graph: graph || ({} as AnimationGraphConfig),
+					graph: graph || ({} as AnimationGraph),
 				});
 			}
 		};

@@ -3,7 +3,7 @@
 
 import { useCallback } from "react";
 import { AnimationAction, AnimationMixer } from "three";
-import type { AnimationItem, StatesConfig } from "threeViewer/types";
+import type { AnimationItem, StatesObject } from "threeViewer/types";
 
 interface UseAnimationEventsParams {
 	/** Current animation config */
@@ -19,7 +19,7 @@ interface UseAnimationEventsParams {
 	/** Actions map from useAnimations */
 	actions: Record<string, AnimationAction | null>;
 	/** States config for finding idle state */
-	states: StatesConfig;
+	states: StatesObject;
 	/** Get all animations for a state */
 	getAllStateAnimations: (stateName: string) => string[] | null;
 	/** Transition to animation (from parent hook) */

@@ -2,22 +2,24 @@
 import { useEffect } from "react";
 import type { RefObject } from "react";
 import * as THREE from "three";
-import { useCharacterAnimationManager } from "./hooks/useCharacterAnimationManager";
+
+import { useCharacterAnimationManager } from "threeViewer/hooks/characters/useCharacterAnimationManager";
 import { useActorStore } from "threeViewer/store/actor/actorStore";
 import { CharacterCommands } from "threeViewer/components/contols/CharacterCommands";
+
 import type {
 	ActorCapabilities,
 	ActorType,
-	AnimationGraphConfig,
+	AnimationGraph,
 } from "threeViewer/types";
-// import { useCharacterLocomotion } from "./hooks/useCharacterLocomotion";
+// import { useCharacterLocomotion } from "threeViewer/hooks/characters/useCharacterLocomotion";
 
 export interface CharacterProps {
 	actorId: string;
 	modelId: string;
 	object: THREE.Object3D;
 	animations: THREE.AnimationClip[];
-	graph: AnimationGraphConfig;
+	graph: AnimationGraph;
 	type?: ActorType;
 	capabilities?: ActorCapabilities;
 	groupRef: RefObject<THREE.Group<THREE.Object3DEventMap> | null>;

@@ -1,10 +1,7 @@
 // behaviors/RootMotionBehavior.ts
 import * as THREE from "three";
 import type { LocomotionBehavior } from "./LocomotionBehavior";
-import type {
-	BehaviorContext,
-	RootMotionConfig,
-} from "src/threeViewer/types/locomotion/locomotion.types";
+import type { BehaviorContext, RootMotionConfig } from "src/threeViewer/types";
 
 /**
  * Behavior para movimiento basado en animación (root motion)
@@ -24,7 +21,7 @@ export class RootMotionBehavior implements LocomotionBehavior {
 	}
 
 	execute(context: BehaviorContext): void {
-		const { groupRef, animationManager, delta } = context;
+		const { groupRef, delta } = context;
 
 		if (!groupRef.current) return;
 
@@ -64,11 +61,13 @@ export class RootMotionBehavior implements LocomotionBehavior {
 
 	onEnter(context: BehaviorContext): void {
 		// Resetear última posición al entrar al behavior
+		console.log(context);
 		this.lastRootPosition.set(0, 0, 0);
 	}
 
 	onExit(context: BehaviorContext): void {
 		// Cleanup
+		console.log(context);
 	}
 
 	private findRootBone(group: THREE.Group): THREE.Bone | null {

@@ -1,4 +1,4 @@
-import type { BehaviorContext } from "src/threeViewer/types/locomotion/locomotion.types";
+import type { BehaviorContext } from "src/threeViewer/types";
 
 /**
  * Interfaz que todos los behaviors de locomoción deben implementar
@@ -29,5 +29,5 @@ export interface LocomotionBehavior {
 	/**
 	 * Verificar si el behavior necesita ser recreado (cambio de configuración)
 	 */
-	needsUpdate?(newConfig: any): boolean;
+	needsUpdate?(newConfig: unknown): boolean;
 }

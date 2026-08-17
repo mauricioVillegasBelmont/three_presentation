@@ -1,21 +1,10 @@
-export { CanvasScene } from "src/threeViewer/components/scene/CanvasScene";
-export { Model3dWrapper } from "src/threeViewer/components/modelInstance/characters/model3d";
-export { Actor } from "src/threeViewer/components/modelInstance/characters/Character";
+export { CanvasScene } from "threeViewer/components/scene/CanvasScene";
+export { Model3dWrapper } from "threeViewer/components/characters/model3d";
+export { Character } from "threeViewer/components/characters/Character";
 
-export { useActorTimeline } from "src/threeViewer/hooks/useActorTimeline";
-export { useActorExternalControl } from "src/threeViewer/hooks/useActorExternalControl";
+// export { useActorTimeline } from "threeViewer/hooks/useActorTimeline";
+// export { useActorExternalControl } from "threeViewer/hooks/useActorExternalControl";
 
-export { useActorStore } from "src/threeViewer/store/actor/actorStore";
-export { useAnimationStore } from "src/threeViewer/store/animationStore";
-export { useDirectorStore } from "src/threeViewer/store/directorStore";
-
-export type {
-	ActorRef,
-	ActorControlMode,
-	ActorEvent,
-	ActorEventType,
-	ActorEventData,
-	ActorTimeline,
-	ActorState,
-	ActorPropertyAnimation,
-} from "src/threeViewer/types/actor.types";
+export { useActorStore } from "threeViewer/store/actor/actorStore";
+export { useAnimationStore } from "threeViewer/store/animationStore";
+export { useDirectorStore } from "threeViewer/store/directorStore";

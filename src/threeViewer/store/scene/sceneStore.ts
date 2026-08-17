@@ -16,7 +16,7 @@ export type CameraScriptType =
 	| "cinematic"
 	| "custom";
 // type motionTriger = "setPosition" | "setRotation" | "setScale";
-type Easing = string | [number, number, number, number];
+// type Easing = string | [number, number, number, number];
 
 export interface AnimationActions {
 	trasitionTo?: string | [string, Record<string, unknown>];
@@ -33,12 +33,13 @@ export interface MotionActions {
 	setScale?: [[number, number, number], Record<string, unknown>];
 }
 
+export type CameraActionsTuple = [...number[], boolean];
 export interface CameraMotionActions {
-	setPosition?: [number, number, number];
-	setTarget?: [number, number, number];
-	setTruck?: [number, number, boolean];
-	setDolly?: [number, boolean];
-	setZoom?: [number, boolean];
+	setPosition?: [number, number, number, boolean] | (number | boolean)[];
+	setTarget?: [number, number, number, boolean] | (number | boolean)[];
+	truck?: [number, number, boolean] | (number | boolean)[];
+	dolly?: [number, boolean] | (number | boolean)[];
+	zoom?: [number, boolean] | (number | boolean)[];
 }
 interface Action {
 	duration: number;
@@ -89,6 +90,7 @@ export interface SceneStore {
 	setCurrentScene: (sceneName: string) => void;
 
 	addScene: (sceneName: string, scene: Scene) => void;
+	addScenesFile: (scenesFile: Record<string, Scene>) => void;
 	getScene: (sceneName: string) => Scene | null;
 	updateScene: (sceneName: string, scene: Partial<Scene>) => void;
 	removeScene: (sceneName: string) => void;
@@ -126,6 +128,25 @@ export const useSceneStore = create<SceneStore>()(
 								...scene.metadata,
 							},
 						},
+					},
+				}));
+			},
+
+			addScenesFile: (scenesFile: Record<string, Scene>) => {
+				const newScenes: Record<string, Scene> = {};
+				Object.entries(scenesFile).forEach(([name, scene]) => {
+					newScenes[name] = scene;
+					newScenes[name].metadata = {
+						version: "1.0.0",
+						createdAt: new Date().toISOString(),
+						updatedAt: new Date().toISOString(),
+						...scene.metadata,
+					};
+				});
+				set((state) => ({
+					scenes: {
+						...state.scenes,
+						...newScenes,
 					},
 				}));
 			},
@@ -182,6 +203,7 @@ export const useSceneStore = create<SceneStore>()(
 
 			removeScene: (sceneName: string) => {
 				set((state) => {
+					// eslint-disable-next-line @typescript-eslint/no-unused-vars
 					const { [sceneName]: _, ...remainingScenes } = state.scenes;
 					return {
 						scenes: remainingScenes,
@@ -209,6 +231,7 @@ export const useSceneStore = create<SceneStore>()(
 
 				return Object.fromEntries(
 					Object.entries(scene.characters).filter(
+						// eslint-disable-next-line @typescript-eslint/no-unused-vars
 						([_, script]) => script.type === type,
 					),
 				);
@@ -225,6 +248,7 @@ export const useSceneStore = create<SceneStore>()(
 
 				return Object.fromEntries(
 					Object.entries(scene.cameras).filter(
+						// eslint-disable-next-line @typescript-eslint/no-unused-vars
 						([_, script]) => script.type === type,
 					),
 				);
@@ -235,6 +259,7 @@ export const useSceneStore = create<SceneStore>()(
 				if (!scene) return null;
 
 				const defaultCamera = Object.entries(scene.cameras).find(
+					// eslint-disable-next-line @typescript-eslint/no-unused-vars
 					([_, script]) => script.default === true,
 				);
 
@@ -420,7 +445,7 @@ export const useSceneStore = create<SceneStore>()(
 						console.warn(`Scene "${sceneName}" not found`);
 						return state;
 					}
-
+					// eslint-disable-next-line @typescript-eslint/no-unused-vars
 					const { [characterId]: _, ...remainingCharacters } =
 						existingScene.characters;
 
@@ -447,7 +472,7 @@ export const useSceneStore = create<SceneStore>()(
 						console.warn(`Scene "${sceneName}" not found`);
 						return state;
 					}
-
+					// eslint-disable-next-line @typescript-eslint/no-unused-vars
 					const { [cameraId]: _, ...remainingCameras } = existingScene.cameras;
 
 					return {
@@ -473,11 +498,13 @@ export const useSceneStore = create<SceneStore>()(
 				return {
 					characters: Object.fromEntries(
 						Object.entries(scene.characters).filter(
+							// eslint-disable-next-line @typescript-eslint/no-unused-vars
 							([_, script]) => script.type === type,
 						),
 					),
 					cameras: Object.fromEntries(
 						Object.entries(scene.cameras).filter(
+							// eslint-disable-next-line @typescript-eslint/no-unused-vars
 							([_, script]) => script.type === type,
 						),
 					),

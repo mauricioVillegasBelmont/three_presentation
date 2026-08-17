@@ -8,10 +8,10 @@ import { useAnimationEvents } from "threeViewer/hooks/animation/useAnimationEven
 import { useActorStore } from "threeViewer/store/actor/actorStore";
 
 import type {
-	AnimationGraphConfig,
+	AnimationGraph,
 	AnimationItem,
 	AnimationsConfig,
-	StatesConfig,
+	StatesObject,
 } from "threeViewer/types";
 
 import {
@@ -27,20 +27,23 @@ interface UseCharacterAnimationManagerParams {
 	actorId: string;
 	groupRef: React.RefObject<Group | null>;
 	animations: AnimationClip[];
-	animationGraph: AnimationGraphConfig;
+	animationGraph: AnimationGraph;
 }
-export interface useCharacterAnimationManagerReturn {
+export interface CharacterAnimationMethods {
 	isReady: boolean;
 	play: () => void;
 	pause: () => void;
 	resume: () => void;
 	stop: () => void;
-	transitionTo: () => void;
-	setSpeed: () => void;
+	transitionTo: (
+		newAnimation: string,
+		override: Partial<Omit<AnimationItem, "state">>,
+	) => void;
+	setSpeed: (speed: number) => void;
 	// getAnimationByProbability,
 	// getAllStateAnimations,
-	// getCurrentState: () => currentState,
-	// getCurrentAnimation: () => currentAnimation,
+	getCurrentState: () => string | null;
+	getCurrentAnimation: () => string | null;
 	// getCurrentAnimationConfig: () => currentAnimationConfig,
 	// getCurrentStateConfig: () => currentStateConfig,
 	// getCurrentPlayingStatus: () => ({
@@ -48,13 +51,13 @@ export interface useCharacterAnimationManagerReturn {
 	// 	isPaused,
 	// 	isTransitioning: isTransitioningRef.current,
 	// }),
-	// getAvailableStates: () => Object.keys(statesConfig || {}),
-	// getAvailableAnimations: () => Object.keys(animationsConfig || {}),
-	// getPreviousState: () => prevStateRef.current,
-	// getPreviousAnimation: () => prevAnimationRef.current,
-	// subscribe,
-	// currentState,
-	// currentAnimation,
+	getAvailableStates: () => string[];
+	getAvailableAnimations: () => string[];
+	getPreviousState: () => string | null;
+	getPreviousAnimation: () => string | null;
+	subscribe: (event: string, callback: (detail: unknown) => void) => () => void;
+	currentState: string | null;
+	currentAnimation: string | null;
 	isPlaying: boolean;
 }
 
@@ -63,7 +66,7 @@ export const useCharacterAnimationManager = ({
 	groupRef,
 	animations,
 	animationGraph,
-}: UseCharacterAnimationManagerParams) => {
+}: UseCharacterAnimationManagerParams): CharacterAnimationMethods => {
 	// TODO: to slow updateing using useActorStore or useState
 
 	// ─── THREE.JS SETUP (Siempre se ejecuta) ───────────────────
@@ -74,7 +77,7 @@ export const useCharacterAnimationManager = ({
 	>({});
 	const [animationsConfig, setAnimationConfig] =
 		useState<AnimationsConfig | null>(null);
-	const [statesConfig, setStatesConfig] = useState<StatesConfig | null>(null);
+	const [statesConfig, setStatesConfig] = useState<StatesObject | null>(null);
 	const [initialAnimation, setInitialAnimation] = useState<string | null>(null);
 	const [autoplay, setAutoplay] = useState<boolean>(false);
 
@@ -179,16 +182,16 @@ export const useCharacterAnimationManager = ({
 		getAllStateAnimations,
 		getAnimationConfig,
 		getStateConfig,
-		getAnimationByProbability,
+		// getAnimationByProbability,
 	} = useAnimationResolver({
 		animationAliases,
 		animationsConfig,
-		statesConfig,
+		states: statesConfig,
 		actions,
 		names,
 	});
 
-	const { performTransition, isTransitioningRef } = useAnimationTransition({
+	const { performTransition } = useAnimationTransition({
 		currentStateConfig: currentStateConfig(),
 		isPlaying,
 		isPaused,
@@ -413,17 +416,17 @@ export const useCharacterAnimationManager = ({
 		stop,
 		transitionTo,
 		setSpeed,
-		getAnimationByProbability,
-		getAllStateAnimations,
+		// getAnimationByProbability,
+		// getAllStateAnimations,
 		getCurrentState: () => currentState,
 		getCurrentAnimation: () => currentAnimation,
-		getCurrentAnimationConfig: () => currentAnimationConfig,
-		getCurrentStateConfig: () => currentStateConfig,
-		getCurrentPlayingStatus: () => ({
-			isPlaying,
-			isPaused,
-			isTransitioning: isTransitioningRef.current,
-		}),
+		// getCurrentAnimationConfig: () => currentAnimationConfig,
+		// getCurrentStateConfig: () => currentStateConfig,
+		// getCurrentPlayingStatus: () => ({
+		// 	isPlaying,
+		// 	isPaused,
+		// 	isTransitioning: isTransitioningRef.current,
+		// }),
 		getAvailableStates: () => Object.keys(statesConfig || {}),
 		getAvailableAnimations: () => Object.keys(animationsConfig || {}),
 		getPreviousState: () => prevStateRef.current,

@@ -1,15 +1,18 @@
 import { create } from "zustand";
-import type { CameraControls as CameraControlsType } from "three-stdlib";
+import * as THREE from "three";
+// import type { CameraControls as CameraControlsType } from "three-stdlib";
+import type { RefObject } from "react";
+import type { CameraControlsImpl } from "@react-three/drei";
 
 export interface CameraStore {
 	// Referencia al CameraControls (se inyecta desde CameraInstance)
-	controlsRef: React.RefObject<CameraControlsType> | null;
+	controlsRef: RefObject<CameraControlsImpl> | null;
 
 	// Modo de control (quién tiene el control)
 	mode: "free" | "cinematic" | "follow";
 
 	// Acciones de registro
-	registerControls: (ref: React.RefObject<CameraControlsType>) => void;
+	registerControls: (ref: RefObject<CameraControlsImpl>) => void;
 	setMode: (mode: "free" | "cinematic" | "follow") => void;
 
 	// Comandos de movimiento (mapean directamente a CameraControls)
@@ -105,7 +108,7 @@ export const useCameraStore = create<CameraStore>((set, get) => ({
 		controls.fitToBox(object, enableTransition, {
 			paddingTop: options.paddingTop ?? 0,
 			paddingLeft: options.paddingLeft ?? 0,
-			duration: options.duration,
+			// duration: options.duration,
 		});
 	},
 

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { useGalleryStore } from "src/gallery/store/store";
+import { useGalleryStore } from "gallery/store/store";
 import type { SwipeDirection } from "gallery/types/types";
 
 // Hook to handle touch and mouse events for swiping
@@ -65,15 +65,19 @@ export const useKeyboardNavigation = () => {
 		const handleKeyDown = (event: KeyboardEvent) => {
 			switch (event.key) {
 				case "ArrowUp":
+				case "PageUp":
 					handleSwipe("up");
 					break;
 				case "ArrowDown":
+				case "PageDown":
 					handleSwipe("down");
 					break;
 				case "ArrowLeft":
+				case "Home":
 					handleSwipe("left");
 					break;
 				case "ArrowRight":
+				case "End":
 					handleSwipe("right");
 					break;
 				default:

@@ -2,7 +2,7 @@
 // Zustand store for managing animation states across the application
 
 import { create } from "zustand";
-import type { PersistentAnimationConfig } from "src/threeViewer/types/animation/animationManager.types";
+import type { PersistentAnimationConfig } from "threeViewer/types";
 
 /**
  * Animation state for a single actor

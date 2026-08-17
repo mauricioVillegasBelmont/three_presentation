@@ -4,7 +4,7 @@ import type { LocomotionBehavior } from "./LocomotionBehavior";
 import type {
 	BehaviorContext,
 	ProceduralFaceMovementConfig,
-} from "src/threeViewer/types/locomotion/locomotion.types";
+} from "src/threeViewer/types";
 
 export class ProceduralFaceMovementBehavior implements LocomotionBehavior {
 	private config: ProceduralFaceMovementConfig;
@@ -28,7 +28,7 @@ export class ProceduralFaceMovementBehavior implements LocomotionBehavior {
 		// Obtener la animación actual y su configuración de movimiento
 		const currentAnimation = animationManager.currentAnimation;
 		const animationConfig = currentAnimation
-			? graph.animations[currentAnimation]
+			? graph.animationsConfig[currentAnimation]
 			: null;
 
 		// Leer el speed de la animación actual (si existe)
@@ -84,10 +84,12 @@ export class ProceduralFaceMovementBehavior implements LocomotionBehavior {
 
 	onEnter(context: BehaviorContext): void {
 		this.currentSpeed = 0;
+		console.log(context);
 	}
 
 	onExit(context: BehaviorContext): void {
 		// Cleanup
+		console.log(context);
 	}
 
 	needsUpdate(newConfig: ProceduralFaceMovementConfig): boolean {
@@ -114,6 +116,7 @@ export class ProceduralFaceMovementBehavior implements LocomotionBehavior {
 		groupRef: React.RefObject<THREE.Group>,
 		delta: number,
 	): void {
+		console.log(groupRef);
 		if (this.currentSpeed > 0) {
 			this.currentSpeed = Math.max(
 				0,

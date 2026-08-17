@@ -10,7 +10,7 @@ export interface AnimationItem {
 	timeScale?: number;
 	priority?: number;
 	blendDuration?: number;
-	allowRestart: boolean;
+	allowRestart?: boolean;
 	movement?: {
 		speed: number;
 		animationTimeScale: number;
@@ -27,7 +27,7 @@ export type AnimationsConfig = Record<string, AnimationItem>;
 /**
  * Configuración de un estado
  */
-export interface StateItemConfig {
+export interface StateItem {
 	transitions: Record<string, AnimationTransition>;
 	defaultAnimation?: string | null;
 	allowsAnimationPersistence?: boolean;
@@ -39,45 +39,17 @@ export interface StateItemConfig {
 	};
 }
 
-export type StatesConfig = Record<string, StateItemConfig>;
+export type StatesObject = Record<string, StateItem>;
 
 /**
  * Grafo de animaciones completo - ÚNICA VERSIÓN
  */
-export interface AnimationGraphConfig {
+export interface AnimationGraph {
 	initialAnimation: string;
 	autoplay?: boolean;
 	aliases?: Record<string, string>;
 	animationsConfig: AnimationsConfig;
-	states: StatesConfig;
-}
-
-/**
- * Alias para compatibilidad - deprecar gradualmente
- * @deprecated Usar AnimationGraphConfig
- */
-export type AnimationGraph = AnimationGraphConfig; // types/animation/animationGraph.types.ts
-
-/**
- * Configuración de una animación individual
- */
-export interface AnimationItem {
-	state: string;
-	loop?: boolean;
-	weight?: number;
-	timeScale?: number;
-	priority?: number;
-	blendDuration?: number;
-	allowRestart: boolean;
-	movement?: {
-		speed: number;
-		animationTimeScale: number;
-	};
-	movementCompensation?: { x: number; y: number; z: number };
-	onComplete?: {
-		transitionTo?: string | "prev";
-		triggerEvent?: string;
-	};
+	states: StatesObject;
 }
 
 /**
@@ -93,17 +65,6 @@ export interface StateItemConfig {
 		behavior?: string;
 		config?: Record<string, unknown>;
 	};
-}
-
-/**
- * Grafo de animaciones completo - ÚNICA VERSIÓN
- */
-export interface AnimationGraphConfig {
-	initialAnimation: string;
-	autoplay?: boolean;
-	aliases?: Record<string, string>;
-	animationsConfig: AnimationsConfig;
-	states: StatesConfig;
 }
 
 /**

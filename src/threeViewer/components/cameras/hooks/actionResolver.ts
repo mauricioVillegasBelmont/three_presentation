@@ -8,7 +8,7 @@ import type {
 } from "threeViewer/store/scene/sceneStore";
 
 import type { QueueItem } from "threeViewer/hooks/queueHook";
-import type { CameraControlsImpl } from "@react-three/drei";
+import type { CameraControls, CameraControlsImpl } from "@react-three/drei";
 
 export interface useActionResolverProps {
 	cameraRef: RefObject<CameraControlsImpl>;
@@ -39,14 +39,26 @@ export const useActionResolver = ({ cameraRef }: useActionResolverProps) => {
 				const queueItem = [
 					(motionActions: CameraMotionActions) => {
 						Object.entries(motionActions).forEach(([key, value]) => {
-							if (!cameraRef || !cameraRef.current) return;
-							if (!validKeys.includes(key)) return;
-							if (cameraRef.current[key]) cameraRef.current[key](...value);
+							if (
+								!cameraRef ||
+								!cameraRef.current ||
+								!validKeys.includes(key) ||
+								!Array.isArray(value) ||
+								!value.length
+							)
+								return;
+							const methodKey = key as keyof CameraControls;
+							if (typeof cameraRef.current[methodKey] === "function") {
+								const tupleArgs = [...value] as unknown[];
+								(cameraRef.current[methodKey] as (...args: unknown[]) => void)(
+									...tupleArgs,
+								);
+							}
 						});
 					},
 					action.duration || 0,
 					[action.motion || {}],
-				];
+				] as QueueItem;
 
 				queue.push(queueItem);
 			});

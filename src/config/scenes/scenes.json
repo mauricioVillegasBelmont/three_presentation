@@ -129,11 +129,11 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 4000,
+						"duration": 7000,
 						"delay": 0,
 						"easing": "linear",
 						"motion": {
-							"setPosition": [-3, 2.75, 5, true],
+							"setPosition": [-3, 2.75, 3, true],
 							"setTarget": [0, 2.5, 0, true]
 						}
 					}
@@ -162,14 +162,14 @@
 						}
 					},
 					{
-						"duration": 8000,
+						"duration": 6000,
 						"delay": 0,
 						"animation": {
 							"transitionTo": ["run", {}]
 						}
 					},
 					{
-						"duration": 2000,
+						"duration": 1000,
 						"delay": 0,
 						"animation": {
 							"transitionTo": ["idle", {}]
@@ -188,12 +188,30 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 4000,
+						"duration": 1000,
 						"delay": 0,
 						"easing": "linear",
 						"motion": {
 							"setPosition": [-3, 2.75, 5, true],
-							"setTarget": [0, 2.5, 0, true]
+							"setTarget": [0, 2.5, 1, true]
+						}
+					},
+					{
+						"duration": 6000,
+						"delay": 0,
+						"easing": "linear",
+						"motion": {
+							"setPosition": [0.25, 2.75, 4, true],
+							"setTarget": [0, 2.5, -10, true]
+						}
+					},
+					{
+						"duration": 1000,
+						"delay": 0,
+						"easing": "linear",
+						"motion": {
+							"setPosition": [-3, 2.75, 5, true],
+							"setTarget": [0, 2.5, 1, true]
 						}
 					}
 				],
@@ -214,10 +232,24 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 4000,
+						"duration": 2000,
 						"delay": 0,
 						"animation": {
 							"transitionTo": ["idle", {}]
+						}
+					},
+					{
+						"duration": 2800,
+						"delay": 0,
+						"animation": {
+							"transitionTo": ["attack_1", {}]
+						}
+					},
+					{
+						"duration": 4000,
+						"delay": 0,
+						"animation": {
+							"transitionTo": ["run", {}]
 						}
 					},
 					{
@@ -240,7 +272,7 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 4000,
+						"duration": 1800,
 						"delay": 0,
 						"easing": "linear",
 						"motion": {
@@ -248,10 +280,27 @@
 							"setTarget": [0, 2.5, 1, true]
 						}
 					},
-
 					{
-						"duration": 2400,
-						"delay": 400,
+						"duration": 3000,
+						"delay": 0,
+						"easing": "linear",
+						"motion": {
+							"setPosition": [-0.25, 1.5, 2, true],
+							"setTarget": [0, 3, 1, true]
+						}
+					},
+					{
+						"duration": 3800,
+						"delay": 0,
+						"easing": "linear",
+						"motion": {
+							"setPosition": [0, 2.5, 3.5, true],
+							"setTarget": [0, 2.5, 1, true]
+						}
+					},
+					{
+						"duration": 3000,
+						"delay": 0,
 						"easing": "linear",
 						"motion": {
 							"setPosition": [-0.25, 1.5, 2, true],
@@ -276,10 +325,24 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 6000,
+						"duration": 2000,
 						"delay": 0,
 						"animation": {
 							"transitionTo": ["idle", {}]
+						}
+					},
+					{
+						"duration": 2800,
+						"delay": 0,
+						"animation": {
+							"transitionTo": ["attack_2", {}]
+						}
+					},
+					{
+						"duration": 2000,
+						"delay": 0,
+						"animation": {
+							"transitionTo": ["walk", {}]
 						}
 					},
 					{
@@ -302,11 +365,30 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 6000,
+						"duration": 2000,
 						"delay": 0,
 						"easing": "linear",
 						"motion": {
 							"setPosition": [2, 2.75, 4.5, true],
+							"setTarget": [0, 2.5, 1, true]
+						}
+					},
+
+					{
+						"duration": 2400,
+						"delay": 400,
+						"easing": "linear",
+						"motion": {
+							"setPosition": [-0.25, 1, 2.5, true],
+							"setTarget": [0, 3.5, 0.75, true]
+						}
+					},
+					{
+						"duration": 2000,
+						"delay": 0,
+						"easing": "linear",
+						"motion": {
+							"setPosition": [0, 1, 3, true],
 							"setTarget": [0, 2.5, 1, true]
 						}
 					},
@@ -338,10 +420,10 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 6000,
+						"duration": 4000,
 						"delay": 0,
 						"animation": {
-							"transitionTo": ["idle", {}]
+							"transitionTo": ["walk", {}]
 						}
 					},
 					{
@@ -364,7 +446,7 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 6000,
+						"duration": 3800,
 						"delay": 0,
 						"easing": "linear",
 						"motion": {
@@ -374,8 +456,8 @@
 					},
 
 					{
-						"duration": 2300,
-						"delay": 400,
+						"duration": 2700,
+						"delay": 200,
 						"easing": "linear",
 						"motion": {
 							"setPosition": [0, 4.5, 1.5, true],
@@ -400,14 +482,14 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 3000,
+						"duration": 2000,
 						"delay": 0,
 						"animation": {
 							"transitionTo": ["idle", {}]
 						}
 					},
 					{
-						"duration": 6500,
+						"duration": 5500,
 						"delay": 0,
 						"animation": {
 							"transitionTo": ["die", {}]
@@ -433,7 +515,7 @@
 				"timeStart": 0,
 				"actions": [
 					{
-						"duration": 3000,
+						"duration": 2000,
 						"delay": 0,
 						"easing": "linear",
 						"motion": {
@@ -463,7 +545,7 @@
 					},
 
 					{
-						"duration": 3500,
+						"duration": 2500,
 						"delay": 0,
 						"easing": "linear",
 						"motion": {

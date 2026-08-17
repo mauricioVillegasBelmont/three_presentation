@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@reference "tailwindcss";
 /* @plugin "@tailwindcss/typography";
 @plugin "@tailwindcss/aspect-ratio"; */
 
@@ -96,16 +96,15 @@
 	}
 
 	.nav__sections {
-		@apply fixed left-4 flex-col;
+		@apply fixed right-4 flex-col;
 		bottom: calc(calc(var(--spacing) * 6) + var(--button-size));
-		color: rgb(30, 30, 30);
+		/* color: rgb(30, 30, 30); */
 		-webkit-tap-highlight-color: rgba(255, 255, 255, 0);
 	}
 
 	.nav__pages {
 		@apply absolute bottom-4;
-		left: calc(calc(var(--spacing) * 6) + var(--button-size));
-		color: rgb(30, 30, 30);
+		right: calc(calc(var(--spacing) * 6) + var(--button-size));
 		-webkit-tap-highlight-color: rgba(255, 255, 255, 0);
 	}
 

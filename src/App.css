@@ -1,0 +1,21 @@
+@reference "tailwindcss";
+
+.object3d__canvas {
+	@apply absolute h-screen w-screen inset-0 bg-[#343a43] -z-1;
+}
+.nav__sections,
+.nav__pages {
+	@apply text-white;
+}
+.gallery__nav---button {
+	@apply bg-black/25;
+}
+.modalBox__dialog {
+	@apply mb-0 rounded-t-lg top-auto;
+}
+.modalBox__cta {
+	@apply border px-3 py-2 rounded-md bg-[#7f8997]/50 text-sm w-full;
+}
+.logo {
+	@apply max-w-[20vw] lg:max-w-[200px];
+}

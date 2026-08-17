@@ -1,4 +1,4 @@
-import type { ActorCapabilities, ActorType } from "src/threeViewer/types";
+import type { ActorCapabilities, ActorType } from "threeViewer/types";
 
 /**
  * Helper para crear capacidades según el tipo

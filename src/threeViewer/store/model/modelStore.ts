@@ -1,19 +1,16 @@
 // store/modelStore.ts
 import { create } from "zustand";
-import * as THREE from "three";
-import type { GLTF } from "three-stdlib";
 
-import {
-	cloneModel,
-	getModelAnimations,
-	getModelAnimationsLength,
-} from "threeViewer/utils";
-
-import type { ModelConfig, ModelData, ModelStore } from "threeViewer/types";
+import type {
+	AnimationGraph,
+	ModelConfig,
+	ModelData,
+	ModelStore,
+} from "threeViewer/types";
 
 const DEFAULT_MODEL_DATA: Partial<ModelData> = {
-	gltf: null,
-	properties: {},
+	// gltf: null,
+	animationGraph: null,
 };
 
 export const useModelStore = create<ModelStore>((set, get) => ({
@@ -30,8 +27,8 @@ export const useModelStore = create<ModelStore>((set, get) => ({
 					[model.modelId]: {
 						...model,
 						...DEFAULT_MODEL_DATA,
-						properties: model.properties || {},
-						gltf: existing?.gltf || null,
+						animationGraph: model.animationGraph || null,
+						isLoaded: existing?.isLoaded || false,
 					},
 				},
 			};
@@ -46,8 +43,8 @@ export const useModelStore = create<ModelStore>((set, get) => ({
 				newModels[model.modelId] = {
 					...model,
 					...DEFAULT_MODEL_DATA,
-					properties: model.properties || {},
-					gltf: existing?.gltf || null,
+					animationGraph: model.animationGraph || ({} as AnimationGraph),
+					isLoaded: existing?.isLoaded || false,
 				};
 			});
 
@@ -95,109 +92,41 @@ export const useModelStore = create<ModelStore>((set, get) => ({
 	},
 
 	// ─── CARGA DE DATOS 3D ────────────────────────────────────
-	updateModelGLTF: (modelId: string, gltf: GLTF) => {
-		set((state) => {
-			const model = state.models[modelId];
-			if (!model) {
-				console.warn(`[ModelStore] Model ${modelId} not found for update`);
-				return state;
-			}
 
-			return {
-				models: {
-					...state.models,
-					[modelId]: {
-						...model,
-						gltf,
+	getModelAnimationGraph: (modelId: string) => {
+		const model = get().models[modelId];
+		return model?.animationGraph || null;
+	},
+
+	getModelfile: (modelId: string) => {
+		const model = get().models[modelId];
+		return model.file || null;
+	},
+
+	setModelLoaded: (modelId, status) => {
+		try {
+			const model = get().models[modelId];
+			if (!model) throw new Error("Model missing modelId");
+			const newModel = {
+				...model,
+				isLoaded: status,
+			};
+			set((state) => {
+				return {
+					models: {
+						...state.models,
+						[model.modelId]: newModel,
 					},
-				},
-			};
-		});
-	},
-
-	// ─── MÉTODOS HELPER ────────────────────────────────────────
-	getModelGLFT: (modelId) => {
-		try {
-			const model = get().models[modelId];
-			if (!model) throw new Error("Model missing modelId");
-			if (!model.gltf) throw new Error("Model file is missing modelId");
-			return model.gltf;
+				};
+			});
 		} catch (error) {
 			console.error(`[ModelStore] ${(error as Error).message}`);
-			return null;
 		}
-	},
-
-	getModelGLFTData: (modelId) => {
-		try {
-			const model = get().models[modelId];
-			if (!model) throw new Error("Model missing modelId");
-			if (!model.gltf) throw new Error("Model file is missing modelId");
-			const scene = cloneModel(model.gltf);
-			const animations = getModelAnimations(model.gltf);
-			return {
-				scene,
-				animations,
-			};
-		} catch (error) {
-			console.error(`[ModelStore] ${(error as Error).message}`);
-			return {
-				scene: null,
-				animations: null,
-			};
-		}
-	},
-
-	cloneScene: (modelId) => {
-		const model = get().models[modelId];
-		if (!model.gltf) {
-			console.warn(`[ModelStore] Cannot clone scene for ${modelId}`);
-			return null;
-		}
-
-		return cloneModel(model.gltf);
-	},
-
-	getModelConfig: (modelId: string) => {
-		const model = get().models[modelId];
-		return model?.properties || {};
 	},
 
 	isModelLoaded: (modelId: string): boolean => {
 		const model = get().models[modelId];
-		return !!model.gltf;
-	},
-
-	getModelCapabilities: (modelId: string) => {
-		const model = get().models[modelId];
-		if (!model) {
-			return {
-				hasAnimations: false,
-				hasLocomotion: false,
-				hasTimeline: false,
-				hasInteractions: false,
-				isStatic: false,
-			};
-		}
-
-		const hasAnim = model.gltf
-			? getModelAnimationsLength(model.gltf) > 0
-			: false;
-		// const hasAnim = model.animations.length > 0;
-		const graph = model.properties?.animationGraph;
-		const hasLocom = graph
-			? Object.values(graph.states || {}).some(
-					(state: any) => state.locomotion?.enabled !== false,
-				)
-			: false;
-
-		return {
-			hasAnimations: hasAnim,
-			hasLocomotion: hasLocom,
-			hasTimeline: false,
-			hasInteractions: false,
-			isStatic: !hasAnim && !hasLocom,
-		};
+		return model.isLoaded || false;
 	},
 
 	// ─── LIMPIEZA ──────────────────────────────────────────────

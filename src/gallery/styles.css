@@ -1,0 +1,19 @@
+@reference "tailwindcss";
+.safeContent {
+	@apply absolute inset-0
+  h-full w-full
+  max-w-[calc(100vw-7rem)] mx-auto
+  max-h-[calc(100vh-7rem)] my-auto
+  select-none;
+}
+.title {
+	@apply text-xl lg:text-3xl font-bold underline mb-4 text-right lg:text-left;
+}
+.infoContainer {
+	@apply absolute bg-black/50  p-6 m-auto h-fit shadow-2xl
+  flex flex-col gap-4;
+
+	.content {
+		@apply text-2xl/snug font-[100];
+	}
+}
